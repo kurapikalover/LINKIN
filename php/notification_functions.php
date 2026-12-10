@@ -19,7 +19,10 @@ function getNotificationIcon($type): string
         'MEMBERSHIP'  => 'groups_2',
         'INTERVIEW'   => 'frame_person_mic',
         'APPLICATION' => 'document_scanner',
-        'FEEDBACK'    => 'feedback'
+        'FEEDBACK'    => 'feedback',
+        // NEW bawah ani 
+        'ACHIEVEMENT' => 'emoji_events',
+        'REQUEST'     => 'fact_check' 
     ];
 
     $type = strtoupper(trim($type));
@@ -107,6 +110,32 @@ function formatNotificationDate($date): string
     return $difference < 60
         ? 'Now'
         : $notificationDate->format('d/m/Y');
+}
+
+//Added
+// Create a notification for one user.
+function createNotification(
+    PDO $pdo,
+    string $userId,
+    string $type,
+    string $title,
+    string $message,
+    ?string $linkUrl = null
+): void {
+    $stmt = $pdo->prepare(
+        'INSERT INTO notification
+            (user_id, title, message, notif_date, notif_type, is_read, link_url)
+         VALUES
+            (:user_id, :title, :message, NOW(), :type, FALSE, :link_url)'
+    );
+
+    $stmt->execute([
+        'user_id'  => $userId,
+        'title'    => $title,
+        'message'  => $message,
+        'type'     => strtoupper($type),
+        'link_url' => $linkUrl,
+    ]);
 }
 
 ?>
