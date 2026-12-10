@@ -20,16 +20,14 @@ if (!isset($_SESSION['user_id'])) {
 
 $userId = (string) $_SESSION['user_id'];
 
-/* =========================================
-   CHECK SYSTEM ADMIN ROLE
-========================================= */
-
+/*CHECK SYSTEM ADMIN ROLE */
 $admin = getSystemAdminDetails($pdo, $userId);
 
 if (!$admin) {
     header('Location: homepage.php');
     exit;
 }
+
 
 /* =========================================
    CSRF TOKEN
@@ -1224,7 +1222,6 @@ pageHeader(
                 <form
                     method="POST"
                     action="../php/system_admin/account_process.php"
-                    autocomplete="off"
                 >
 
                     <input type="hidden" name="csrf_token" value="<?= systemAdminEscape($csrfToken) ?>">
@@ -1791,9 +1788,9 @@ pageHeader(
                             <option value="" selected disabled>
                                 Select Notification Type
                             </option>
-                            <option value="System">System</option>
-                            <option value="Event">Event</option>
-                            <option value="Announcement">Announcement</option>
+                            <option value="SYSTEM">System</option>
+                            <option value="EVENT">Event</option>
+                            <option value="ANNOUNCEMENT">Announcement</option>
                         </select>
 
                     </div>

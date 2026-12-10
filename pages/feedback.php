@@ -216,7 +216,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
-            // Save feedback and attachments together.
+            // Save feedback, attachments and notifications together.
             $pdo->beginTransaction();
 
             // Insert feedback record.
@@ -281,6 +281,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
+            // Notify all System Admins about the new feedback.
+            $notificationStmt = $pdo->prepare(
+                "INSERT INTO public.notification
+                    (
+                        user_id,
+                        title,
+                        message,
+                        notif_date,
+                        notif_type,
+                        is_read,
+                        link_url
+                    )
+                 SELECT
+                    user_id,
+                    :title,
+                    :message,
+                    CURRENT_TIMESTAMP,
+                    'FEEDBACK',
+                    FALSE,
+                    NULL
+                 FROM public.users
+                 WHERE user_type = 'System Admin'"
+            );
+
+            $notificationStmt->execute([
+                'title' => 'New Student Feedback',
+                'message' => 'A student has submitted new feedback #' .
+                    $feedbackId . ': ' . $feedbackTitle
+            ]);
+
+            // Commit feedback, attachments and notifications.
             $pdo->commit();
 
             $feedbackSent = true;

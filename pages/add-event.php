@@ -275,7 +275,7 @@ function e($value) {
 
 
             <!-- Add Event Form -->
-            <form method="POST" action="">
+            <form method="POST" action="" enctype="multipart/form-data">
 
                 <input
                     type="hidden"
@@ -372,6 +372,49 @@ function e($value) {
                         maxlength="255"
                         value="<?= e($location) ?>"
                     >
+
+                </div>
+
+                <!-- Main Event Image -->
+                <div class="form-group">
+
+                    <label for="main_image">
+                        Main Event Image
+                    </label>
+
+                    <input
+                        type="file"
+                        id="main_image"
+                        name="main_image"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                    <small>
+                        Upload one main image for your event.
+                        JPG, PNG or WebP (maximum 5 MB).
+                    </small>
+
+                </div>
+
+                <!-- Additional Event Images -->
+                <div class="form-group">
+
+                    <label for="gallery_images">
+                        Additional Event Pictures
+                    </label>
+
+                    <input
+                        type="file"
+                        id="gallery_images"
+                        name="gallery_images[]"
+                        accept="image/jpeg,image/png,image/webp"
+                        multiple
+                    >
+
+                    <small>
+                        You can select multiple pictures.
+                        JPG, PNG or WebP (maximum 5 MB per image).
+                    </small>
 
                 </div>
 

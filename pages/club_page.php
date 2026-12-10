@@ -1,4 +1,9 @@
+
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once __DIR__ . '/../php/functions.php';
 require_once __DIR__ . '/../php/db.php';
 require_once __DIR__ . '/../php/shared_functions.php';
@@ -16,6 +21,7 @@ if ($userId !== null) {
     $adminClubs = getAdminClubs($pdo, $userId);
 }
 
+// Get all clubs
 $clubs = [];
 $error = '';
 
@@ -118,6 +124,19 @@ try {
                         $categoryClass = getClubCategoryClass(
                             $club['category_name']
                         );
+
+                        // Get club image path
+                        $imagePath = trim(
+                            (string) ($club['image_url'] ?? '')
+                        );
+
+                        // Generate image URL
+                        if (
+                            $imagePath !== '' &&
+                            !preg_match('/^https?:\/\//i', $imagePath)
+                        ) {
+                            $imagePath = '../' . ltrim($imagePath, '/');
+                        }
                         ?>
 
                         <a
@@ -130,9 +149,30 @@ try {
                         >
 
                             <div class="club-card-image">
-                                <div class="club-image-placeholder">
-                                    Club Image
-                                </div>
+
+                                <?php if ($imagePath !== ''): ?>
+
+                                    <img
+                                        src="<?= escapeHtml($imagePath) ?>"
+                                        alt="<?= escapeHtml($clubName) ?>"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                    >
+
+                                    <div
+                                        class="club-image-placeholder"
+                                        style="display: none;"
+                                    >
+                                        Club Image
+                                    </div>
+
+                                <?php else: ?>
+
+                                    <div class="club-image-placeholder">
+                                        Club Image
+                                    </div>
+
+                                <?php endif; ?>
+
                             </div>
 
                             <div class="club-card-content">

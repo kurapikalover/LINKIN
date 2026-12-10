@@ -8,779 +8,1072 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/../php/db.php';
 require_once __DIR__ . '/../php/functions.php';
 require_once __DIR__ . '/../php/com_admin_funct.php';
-require_once __DIR__ . '/../php/club_queries.php';
 
+// ======================================
+// HELPER: GET SAFE STRING INPUT
+// ======================================
 
-// =========================
-// CHECK LOGIN
-// =========================
+function getPostString(string $key, string $default = ''): string
+{
+    $value = $_POST[$key] ?? $default;
+
+    return is_string($value) ? trim($value) : $default;
+}
+
+// ======================================
+// HELPER: VALIDATE TIME
+// ======================================
+
+function isValidMeetingTime(string $time): bool
+{
+    if ($time === '') {
+        return true;
+    }
+
+    $dateTime = DateTime::createFromFormat('!H:i', $time);
+
+    return $dateTime !== false
+        && $dateTime->format('H:i') === $time;
+}
+
+// ======================================
+// JSON RESPONSE
+// ======================================
+
+function sendJsonResponse(
+    bool $success,
+    string $message,
+    int $statusCode = 200
+): void {
+
+    http_response_code($statusCode);
+
+    header('Content-Type: application/json; charset=utf-8');
+
+    echo json_encode([
+        'success' => $success,
+        'message' => $message
+    ]);
+
+    exit;
+}
+
+// ======================================
+// REQUEST METHOD
+// ======================================
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    sendJsonResponse(false, 'Invalid request method.', 405);
+}
+
+// ======================================
+// LOGIN CHECK
+// ======================================
 
 if (!isset($_SESSION['user_id'])) {
-    header('Location: login.php');
-    exit();
+    sendJsonResponse(
+        false,
+        'Your session has expired. Please log in again.',
+        401
+    );
 }
 
 $userId = $_SESSION['user_id'];
 
+// ======================================
+// CLUB ID
+// ======================================
 
-// =========================
-// CHECK CLUB ADMIN ACCESS
-// =========================
+$clubIdInput = $_POST['club_id'] ?? '';
 
-$adminClubs = getAdminClubs($pdo, $userId);
+$clubId = is_string($clubIdInput)
+    ? filter_var($clubIdInput, FILTER_VALIDATE_INT)
+    : false;
 
-$allowedClubIds = array_map(
-    'intval',
-    array_column($adminClubs, 'club_id')
-);
-
-$clubId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-
-if (!$clubId || !in_array((int) $clubId, $allowedClubIds, true)) {
-    header('Location: homepage.php');
-    exit();
+if (!$clubId || $clubId <= 0) {
+    sendJsonResponse(false, 'Invalid club ID.', 400);
 }
 
-$clubId = (int) $clubId;
+// ======================================
+// CHECK COMMITTEE ADMIN PERMISSION
+// ======================================
 
+try {
 
-// =========================
-// GET CLUB INFORMATION
-// =========================
+    $adminClubs = getAdminClubs($pdo, $userId);
 
-$clubStmt = $pdo->prepare(
-    'SELECT *
-     FROM public.club
-     WHERE club_id = :club_id'
-);
+    $allowedClubIds = array_map(
+        'intval',
+        array_column($adminClubs, 'club_id')
+    );
 
-$clubStmt->execute([
-    'club_id' => $clubId
-]);
+    if (!in_array((int)$clubId, $allowedClubIds, true)) {
 
-$club = $clubStmt->fetch(PDO::FETCH_ASSOC);
+        sendJsonResponse(
+            false,
+            'You are not authorised to edit this club.',
+            403
+        );
 
-if (!$club) {
-    header('Location: com-admin.php');
-    exit();
+    }
+
+} catch (Throwable $e) {
+
+    error_log($e->getMessage());
+
+    sendJsonResponse(
+        false,
+        'Unable to verify your club permissions.',
+        500
+    );
+
 }
 
+// ======================================
+// CHECK CLUB EXISTS
+// ======================================
 
-// =========================
-// GET CATEGORIES
-// =========================
+try {
 
-$categoryStmt = $pdo->query(
-    'SELECT category_id, category_name
-     FROM public.category
-     ORDER BY category_name'
-);
+    $clubCheck = $pdo->prepare("
+        SELECT club_id
+        FROM public.club
+        WHERE club_id = :club_id
+    ");
 
-$categories = $categoryStmt->fetchAll(PDO::FETCH_ASSOC);
+    $clubCheck->execute([
+        'club_id' => $clubId
+    ]);
 
+    if (!$clubCheck->fetch(PDO::FETCH_ASSOC)) {
+        sendJsonResponse(false, 'Club not found.', 404);
+    }
 
-// =========================
-// GET SOCIAL MEDIA LINKS
-// =========================
+} catch (Throwable $e) {
 
-$socialStmt = $pdo->prepare(
-    'SELECT platform, social_media_name, account_url
-     FROM public.club_social_media
-     WHERE club_id = :club_id
-     ORDER BY platform'
-);
+    error_log($e->getMessage());
 
-$socialStmt->execute([
-    'club_id' => $clubId
-]);
+    sendJsonResponse(
+        false,
+        'Unable to verify the club.',
+        500
+    );
 
-$socialLinks = $socialStmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
+// ======================================
+// CHECK CSRF TOKEN
+// ======================================
 
-// =========================
-// INITIALISE VARIABLES
-// =========================
+$submittedToken = getPostString('csrf_token');
+
+if (
+    empty($_SESSION['csrf_token']) ||
+    !hash_equals($_SESSION['csrf_token'], $submittedToken)
+) {
+
+    sendJsonResponse(
+        false,
+        'Invalid request. Please refresh the page and try again.',
+        403
+    );
+
+}
+
+// ======================================
+// GET FORM VALUES
+// ======================================
 
 $errorMessage = '';
-$successMessage = '';
 
-$formData = $club;
-$formSocialLinks = $socialLinks;
+$clubName = getPostString('club_name');
+$description = getPostString('description');
+$activities = getPostString('activities');
 
+$expRequirementInput = getPostString('exp_requirement');
 
-// =========================
-// HANDLE FORM SUBMISSION
-// =========================
+$membershipFeeInput = getPostString('membership_fee');
+$feeCurrency = strtoupper(getPostString('fee_currency'));
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+// One shared frequency for the entire club.
+$meetingFrequency = getPostString('meeting_frequency');
 
-    $formData = [
-        'club_name' => trim($_POST['club_name'] ?? ''),
-        'category_id' => $_POST['category_id'] ?? '',
-        'description' => trim($_POST['description'] ?? ''),
-        'activities' => trim($_POST['activities'] ?? ''),
-        'meeting_frequency' => trim($_POST['meeting_frequency'] ?? ''),
-        'exp_requirement' => trim($_POST['exp_requirement'] ?? ''),
-        'membership_fee' => trim($_POST['membership_fee'] ?? ''),
-        'fee_currency' => strtoupper(trim($_POST['fee_currency'] ?? 'BND'))
-    ];
+$submittedSocialLinks = $_POST['social_links'] ?? [];
+$submittedMeetingSchedules = $_POST['meeting_schedules'] ?? [];
 
-    $formSocialLinks = $_POST['social_links'] ?? [];
+$newImagePath = null;
+$oldImagePath = null;
 
-    // Validate club name.
-    if ($formData['club_name'] === '') {
+// ======================================
+// VALIDATE EXPERIENCE REQUIREMENT
+// ======================================
 
-        $errorMessage = 'Please enter the club name.';
+$allowedExperienceLevels = [
+    'none',
+    'Basic',
+    'Intermediate',
+    'Advanced'
+];
 
-    } elseif (mb_strlen($formData['club_name']) > 150) {
+$expRequirement = null;
+$expLevel = null;
 
-        $errorMessage = 'Club name must not exceed 150 characters.';
+if (!in_array(
+    $expRequirementInput,
+    $allowedExperienceLevels,
+    true
+)) {
+
+    $errorMessage = 'Please select a valid experience requirement.';
+
+} else {
+
+    if ($expRequirementInput === 'none') {
+
+        $expRequirement = false;
+        $expLevel = null;
+
+    } else {
+
+        $expRequirement = true;
+        $expLevel = $expRequirementInput;
 
     }
 
-    // Validate category.
-    elseif (
-        filter_var(
-            $formData['category_id'],
-            FILTER_VALIDATE_INT
-        ) === false ||
-        !in_array(
-            (int) $formData['category_id'],
-            array_map('intval', array_column($categories, 'category_id')),
-            true
-        )
-    ) {
+}
 
-        $errorMessage = 'Please select a valid category.';
+// ======================================
+// VALIDATE CLUB NAME
+// ======================================
 
-    }
+if ($errorMessage === '' && $clubName === '') {
+    $errorMessage = 'Please enter a club name.';
+}
 
-    // Validate membership fee.
-    elseif (
-        $formData['membership_fee'] !== '' &&
-        (
-            !is_numeric($formData['membership_fee']) ||
-            (float) $formData['membership_fee'] < 0
-        )
+// ======================================
+// VALIDATE MEMBERSHIP FEE
+// ======================================
+
+$membershipFee = null;
+
+if ($errorMessage === '' && $membershipFeeInput !== '') {
+
+    if (
+        !is_numeric($membershipFeeInput) ||
+        (float)$membershipFeeInput < 0
     ) {
 
         $errorMessage = 'Please enter a valid membership fee.';
 
-    }
+    } else {
 
-    // Validate currency.
-    elseif (!preg_match('/^[A-Z]{3}$/', $formData['fee_currency'])) {
-
-        $errorMessage = 'Please enter a valid three-letter currency code.';
+        $membershipFee = (float)$membershipFeeInput;
 
     }
 
+}
 
-    // Validate social media links.
-    if ($errorMessage === '' && !is_array($formSocialLinks)) {
-        $errorMessage = 'Invalid social media information.';
+// ======================================
+// VALIDATE CURRENCY
+// ======================================
+
+if (
+    $errorMessage === '' &&
+    !preg_match('/^[A-Z]{3}$/', $feeCurrency)
+) {
+
+    $errorMessage = 'Please enter a valid three-letter currency code.';
+
+}
+
+// ======================================
+// VALIDATE MEETING SCHEDULES
+// ======================================
+
+$allowedMeetingFrequencies = [
+    'Once a week',
+    'Twice a week',
+    'Once every two weeks',
+    'Once a month',
+    'Once per semester',
+    'Flexible'
+];
+
+$allowedMeetingDays = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+    'Flexible'
+];
+
+$cleanMeetingSchedules = [];
+
+if (!is_array($submittedMeetingSchedules)) {
+
+    $errorMessage = 'Invalid meeting schedule information.';
+
+} elseif ($errorMessage === '') {
+
+    // ----------------------------------
+    // CHECK WHETHER ANY SCHEDULE EXISTS
+    // ----------------------------------
+
+    $hasMeetingSchedule = false;
+
+    foreach ($submittedMeetingSchedules as $schedule) {
+
+        if (!is_array($schedule)) {
+            continue;
+        }
+
+        $day = trim(
+            is_string($schedule['meeting_day'] ?? null)
+                ? $schedule['meeting_day']
+                : ''
+        );
+
+        $startTime = trim(
+            is_string($schedule['start_time'] ?? null)
+                ? $schedule['start_time']
+                : ''
+        );
+
+        $endTime = trim(
+            is_string($schedule['end_time'] ?? null)
+                ? $schedule['end_time']
+                : ''
+        );
+
+        $customSchedule = trim(
+            is_string($schedule['custom_schedule'] ?? null)
+                ? $schedule['custom_schedule']
+                : ''
+        );
+
+        if (
+            $day !== '' ||
+            $startTime !== '' ||
+            $endTime !== '' ||
+            $customSchedule !== ''
+        ) {
+
+            $hasMeetingSchedule = true;
+            break;
+
+        }
+
     }
+
+    // ----------------------------------
+    // VALIDATE SHARED FREQUENCY
+    // ----------------------------------
+
+    if ($hasMeetingSchedule) {
+
+        if (!in_array(
+            $meetingFrequency,
+            $allowedMeetingFrequencies,
+            true
+        )) {
+
+            $errorMessage = 'Please select a valid meeting frequency.';
+
+        }
+
+    }
+
+    // ----------------------------------
+    // VALIDATE INDIVIDUAL MEETINGS
+    // ----------------------------------
 
     if ($errorMessage === '') {
 
-        foreach ($formSocialLinks as $link) {
+        foreach ($submittedMeetingSchedules as $schedule) {
 
-            if (!is_array($link)) {
-                $errorMessage = 'Invalid social media information.';
+            if (!is_array($schedule)) {
+
+                $errorMessage = 'Invalid meeting schedule information.';
                 break;
+
             }
 
-            $platform = trim($link['platform'] ?? '');
-            $accountName = trim($link['social_media_name'] ?? '');
-            $url = trim($link['account_url'] ?? '');
+            $day = trim(
+                is_string($schedule['meeting_day'] ?? null)
+                    ? $schedule['meeting_day']
+                    : ''
+            );
 
-            // Ignore completely empty rows.
+            $startTime = trim(
+                is_string($schedule['start_time'] ?? null)
+                    ? $schedule['start_time']
+                    : ''
+            );
+
+            $endTime = trim(
+                is_string($schedule['end_time'] ?? null)
+                    ? $schedule['end_time']
+                    : ''
+            );
+
+            $customSchedule = trim(
+                is_string($schedule['custom_schedule'] ?? null)
+                    ? $schedule['custom_schedule']
+                    : ''
+            );
+
+            // ----------------------------------
+            // SKIP COMPLETELY EMPTY ROWS
+            // ----------------------------------
+
             if (
-                $platform === '' &&
-                $accountName === '' &&
-                $url === ''
+                $day === '' &&
+                $startTime === '' &&
+                $endTime === '' &&
+                $customSchedule === ''
             ) {
+
                 continue;
+
             }
 
-            if ($platform === '' || $url === '') {
-                $errorMessage = 'Please provide both a platform and URL for each social media link.';
-                break;
-            }
+            // ----------------------------------
+            // VALIDATE MEETING DAY
+            // ----------------------------------
 
             if (
-                !filter_var($url, FILTER_VALIDATE_URL) ||
+                $day === '' ||
                 !in_array(
-                    strtolower((string) parse_url($url, PHP_URL_SCHEME)),
-                    ['http', 'https'],
+                    $day,
+                    $allowedMeetingDays,
                     true
                 )
             ) {
-                $errorMessage = 'Please enter a valid social media URL.';
+
+                $errorMessage = 'Please select a day for each meeting.';
                 break;
+
             }
-        }
-    }
 
+            // ----------------------------------
+            // VALIDATE TIME FORMAT
+            // ----------------------------------
 
-    // =========================
-    // SAVE CHANGES
-    // =========================
+            if (
+                !isValidMeetingTime($startTime) ||
+                !isValidMeetingTime($endTime)
+            ) {
 
-    if ($errorMessage === '') {
+                $errorMessage = 'Please enter valid meeting times.';
+                break;
 
-        try {
+            }
 
-            $pdo->beginTransaction();
+            // ----------------------------------
+            // VALIDATE START AND END TIMES
+            // ----------------------------------
 
-            // Update club information.
-            $updateStmt = $pdo->prepare(
-                'UPDATE public.club
-                 SET
-                    club_name = :club_name,
-                    category_id = :category_id,
-                    description = :description,
-                    activities = :activities,
-                    meeting_frequency = :meeting_frequency,
-                    exp_requirement = :exp_requirement,
-                    membership_fee = :membership_fee,
-                    fee_currency = :fee_currency
-                 WHERE club_id = :club_id'
-            );
+            if ($day === 'Flexible') {
 
-            $updateStmt->execute([
-                'club_name' => $formData['club_name'],
-                'category_id' => (int) $formData['category_id'],
-                'description' => $formData['description'],
-                'activities' => $formData['activities'],
-                'meeting_frequency' => $formData['meeting_frequency'],
-                'exp_requirement' => $formData['exp_requirement'],
-                'membership_fee' => (
-                    $formData['membership_fee'] === ''
-                    ? null
-                    : $formData['membership_fee']
-                ),
-                'fee_currency' => $formData['fee_currency'],
-                'club_id' => $clubId
-            ]);
+                // Flexible day:
+                // Both times may be empty.
+                // If one is provided, both are required.
 
+                if (
+                    ($startTime === '' && $endTime !== '') ||
+                    ($startTime !== '' && $endTime === '')
+                ) {
 
-            // Remove existing social media records.
-            $deleteSocialStmt = $pdo->prepare(
-                'DELETE FROM public.club_social_media
-                 WHERE club_id = :club_id'
-            );
+                    $errorMessage = 'Please provide both the start and end times, or leave both empty for a flexible meeting time.';
+                    break;
 
-            $deleteSocialStmt->execute([
-                'club_id' => $clubId
-            ]);
-
-
-            // Insert updated social media records.
-            $insertSocialStmt = $pdo->prepare(
-                'INSERT INTO public.club_social_media
-                    (
-                        club_id,
-                        platform,
-                        social_media_name,
-                        account_url
-                    )
-                 VALUES
-                    (
-                        :club_id,
-                        :platform,
-                        :social_media_name,
-                        :account_url
-                    )'
-            );
-
-            foreach ($formSocialLinks as $link) {
-
-                $platform = trim($link['platform'] ?? '');
-                $accountName = trim($link['social_media_name'] ?? '');
-                $url = trim($link['account_url'] ?? '');
-
-                if ($platform === '' && $url === '') {
-                    continue;
                 }
 
-                $insertSocialStmt->execute([
-                    'club_id' => $clubId,
-                    'platform' => strtolower($platform),
-                    'social_media_name' => $accountName,
-                    'account_url' => $url
-                ]);
+            } else {
+
+                // Specific day:
+                // Both times are required.
+
+                if ($startTime === '' || $endTime === '') {
+
+                    $errorMessage = 'Please enter both the start and end times for ' . $day . '.';
+                    break;
+
+                }
+
             }
 
-            $pdo->commit();
+            // ----------------------------------
+            // CHECK TIME ORDER
+            // ----------------------------------
 
-            // Redirect to prevent duplicate submissions.
-            header(
-                'Location: edit-club.php?id=' .
-                $clubId .
-                '&success=1'
-            );
+            if ($startTime !== '' && $endTime !== '') {
 
-            exit();
+                $startDateTime = DateTime::createFromFormat(
+                    '!H:i',
+                    $startTime
+                );
 
-        } catch (Throwable $e) {
+                $endDateTime = DateTime::createFromFormat(
+                    '!H:i',
+                    $endTime
+                );
 
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
+                if (
+                    $startDateTime === false ||
+                    $endDateTime === false
+                ) {
+
+                    $errorMessage = 'Please enter valid meeting times.';
+                    break;
+
+                }
+
+                if ($endDateTime <= $startDateTime) {
+
+                    $errorMessage = 'The end time must be later than the start time.';
+                    break;
+
+                }
+
             }
 
-            error_log($e->getMessage());
+            // ----------------------------------
+            // SAVE CLEAN SCHEDULE ROW
+            // ----------------------------------
 
-            $errorMessage = 'Unable to save your changes. Please try again.';
+            $cleanMeetingSchedules[] = [
+                'meeting_day' => $day,
+                'start_time' => $startTime !== ''
+                    ? $startTime
+                    : null,
+                'end_time' => $endTime !== ''
+                    ? $endTime
+                    : null,
+                'custom_schedule' => $customSchedule !== ''
+                    ? $customSchedule
+                    : null
+            ];
+
         }
+
     }
+
 }
 
+// ======================================
+// VALIDATE SOCIAL MEDIA
+// ======================================
 
-// =========================
-// SUCCESS MESSAGE
-// =========================
+$allowedPlatforms = [
+    'instagram',
+    'tiktok',
+    'facebook',
+    'youtube',
+    'twitter',
+    'linkedin',
+    'whatsapp'
+];
 
-if (isset($_GET['success'])) {
-    $successMessage = 'Club details have been updated successfully!';
+$cleanSocialLinks = [];
+
+if (!is_array($submittedSocialLinks)) {
+
+    $errorMessage = 'Invalid social media information.';
+
+} elseif ($errorMessage === '') {
+
+    foreach ($submittedSocialLinks as $social) {
+
+        if (!is_array($social)) {
+
+            $errorMessage = 'Invalid social media information.';
+            break;
+
+        }
+
+        $platform = strtolower(trim(
+            is_string($social['platform'] ?? null)
+                ? $social['platform']
+                : ''
+        ));
+
+        $socialName = trim(
+            is_string($social['social_media_name'] ?? null)
+                ? $social['social_media_name']
+                : ''
+        );
+
+        $accountUrl = trim(
+            is_string($social['account_url'] ?? null)
+                ? $social['account_url']
+                : ''
+        );
+
+        // Skip completely empty rows.
+
+        if (
+            $platform === '' &&
+            $socialName === '' &&
+            $accountUrl === ''
+        ) {
+
+            continue;
+
+        }
+
+        if (!in_array($platform, $allowedPlatforms, true)) {
+
+            $errorMessage = 'Please select a valid social media platform.';
+            break;
+
+        }
+
+        if (
+            $accountUrl === '' ||
+            !filter_var($accountUrl, FILTER_VALIDATE_URL)
+        ) {
+
+            $errorMessage = 'Please enter a valid social media URL.';
+            break;
+
+        }
+
+        $urlScheme = strtolower(
+            parse_url($accountUrl, PHP_URL_SCHEME) ?? ''
+        );
+
+        if (!in_array($urlScheme, ['http', 'https'], true)) {
+
+            $errorMessage = 'Social media links must use HTTP or HTTPS.';
+            break;
+
+        }
+
+        $cleanSocialLinks[] = [
+            'platform' => $platform,
+            'social_media_name' => $socialName,
+            'account_url' => $accountUrl
+        ];
+
+    }
+
 }
 
+// ======================================
+// GET CURRENT CLUB IMAGE
+// ======================================
 
-// =========================
-// HELPER
-// =========================
+if ($errorMessage === '') {
 
-function e($value)
-{
-    return htmlspecialchars(
-        (string) $value,
-        ENT_QUOTES,
-        'UTF-8'
+    try {
+
+        $imageStmt = $pdo->prepare("
+            SELECT image_id, storage_path
+            FROM public.club_image
+            WHERE club_id = :club_id
+            ORDER BY
+                is_primary DESC NULLS LAST,
+                uploaded_at DESC,
+                image_id DESC
+            LIMIT 1
+        ");
+
+        $imageStmt->execute([
+            'club_id' => $clubId
+        ]);
+
+        $currentImage = $imageStmt->fetch(PDO::FETCH_ASSOC);
+
+        $oldImagePath = $currentImage['storage_path'] ?? null;
+
+    } catch (Throwable $e) {
+
+        error_log($e->getMessage());
+
+        sendJsonResponse(
+            false,
+            'Unable to retrieve the current club image.',
+            500
+        );
+
+    }
+
+}
+
+// ======================================
+// HANDLE IMAGE UPLOAD
+// ======================================
+
+if (
+    $errorMessage === '' &&
+    isset($_FILES['club_image']) &&
+    $_FILES['club_image']['error'] !== UPLOAD_ERR_NO_FILE
+) {
+
+    $file = $_FILES['club_image'];
+
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+
+        $errorMessage = 'There was a problem uploading the image.';
+
+    } elseif ($file['size'] > 5 * 1024 * 1024) {
+
+        $errorMessage = 'The image must not exceed 5 MB.';
+
+    } elseif (
+        !isset($file['tmp_name']) ||
+        !is_uploaded_file($file['tmp_name'])
+    ) {
+
+        $errorMessage = 'Invalid image upload.';
+
+    } else {
+
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mimeType = $finfo->file($file['tmp_name']);
+
+        $allowedMimeTypes = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/webp' => 'webp'
+        ];
+
+        if (!isset($allowedMimeTypes[$mimeType])) {
+
+            $errorMessage = 'Only JPG, PNG and WebP images are allowed.';
+
+        } elseif (@getimagesize($file['tmp_name']) === false) {
+
+            $errorMessage = 'The uploaded file is not a valid image.';
+
+        } else {
+
+            $uploadDirectory = __DIR__ . '/../uploads/clubs/';
+
+            if (
+                !is_dir($uploadDirectory) &&
+                !mkdir($uploadDirectory, 0755, true) &&
+                !is_dir($uploadDirectory)
+            ) {
+
+                $errorMessage = 'Unable to create the club image folder.';
+
+            } else {
+
+                $fileName = bin2hex(random_bytes(16))
+                    . '.'
+                    . $allowedMimeTypes[$mimeType];
+
+                $destination = $uploadDirectory . $fileName;
+
+                if (move_uploaded_file($file['tmp_name'], $destination)) {
+
+                    $newImagePath = 'uploads/clubs/' . $fileName;
+
+                } else {
+
+                    $errorMessage = 'Unable to save the uploaded image.';
+
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
+// ======================================
+// RETURN VALIDATION ERRORS
+// ======================================
+
+if ($errorMessage !== '') {
+
+    if (
+        $newImagePath !== null &&
+        is_file(__DIR__ . '/../' . $newImagePath)
+    ) {
+
+        unlink(__DIR__ . '/../' . $newImagePath);
+
+    }
+
+    sendJsonResponse(
+        false,
+        $errorMessage,
+        422
     );
+
 }
 
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>ÜBuddy - Edit Club Details</title>
-
-    <?php pageIcons(); ?>
-
-    <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/shared.css">
-    <link rel="stylesheet" href="../css/edit-club.css">
-
-    <script src="../js/edit-club.js" defer></script>
-
-</head>
-
-<body>
-
-<?php
-
-pageHeader(
-    $_SESSION['name'] ?? 'Student',
-    $userId,
-    $adminClubs
-);
-
-?>
-
-<main class="page-content">
-
-    <?php backLink('com-admin.php?id=' . $clubId, 'Back to Dashboard'); ?>
-
-    <div class="edit-club-page">
-
-        <h1>Edit Club Details</h1>
-
-        <p class="edit-club-subtitle">
-            Update your club's information.
-        </p>
-
-
-        <?php if ($errorMessage !== ''): ?>
-
-            <div class="form-message error-message">
-                <?= e($errorMessage) ?>
-            </div>
-
-        <?php endif; ?>
-
-
-        <?php if ($successMessage !== ''): ?>
-
-            <div class="form-message success-message">
-                <?= e($successMessage) ?>
-            </div>
-
-        <?php endif; ?>
-
-
-        <form
-            method="POST"
-            action="edit-club.php?id=<?= $clubId ?>"
-            id="editClubForm"
-        >
-
-
-            <!-- CLUB INFORMATION -->
-
-            <section class="edit-section">
-
-                <h2>Club Information</h2>
-
-                <div class="form-group">
-
-                    <label for="clubName">
-                        Club Name
-                    </label>
-
-                    <input
-                        type="text"
-                        id="clubName"
-                        name="club_name"
-                        maxlength="150"
-                        value="<?= e($formData['club_name']) ?>"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="category">
-                        Club Category
-                    </label>
-
-                    <select
-                        id="category"
-                        name="category_id"
-                        required
-                    >
-
-                        <option value="">
-                            Select a category
-                        </option>
-
-                        <?php foreach ($categories as $category): ?>
-
-                            <option
-                                value="<?= (int) $category['category_id'] ?>"
-                                <?= (
-                                    (string) $formData['category_id'] ===
-                                    (string) $category['category_id']
-                                ) ? 'selected' : '' ?>
-                            >
-                                <?= e($category['category_name']) ?>
-                            </option>
-
-                        <?php endforeach; ?>
-
-                    </select>
-
-                </div>
-
-            </section>
-
-
-            <!-- ABOUT THE CLUB -->
-
-            <section class="edit-section">
-
-                <h2>About the Club</h2>
-
-                <div class="form-group">
-
-                    <label for="description">
-                        Club Description
-                    </label>
-
-                    <textarea
-                        id="description"
-                        name="description"
-                        rows="5"
-                        placeholder="Describe your club..."
-                    ><?= e($formData['description']) ?></textarea>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="activities">
-                        Club Activities
-                    </label>
-
-                    <textarea
-                        id="activities"
-                        name="activities"
-                        rows="5"
-                        placeholder="Enter each activity on a separate line."
-                    ><?= e($formData['activities']) ?></textarea>
-
-                    <small>
-                        Enter each activity on a new line.
-                    </small>
-
-                </div>
-
-            </section>
-
-
-            <!-- MEMBERSHIP INFORMATION -->
-
-            <section class="edit-section">
-
-                <h2>Membership Information</h2>
-
-                <div class="form-group">
-
-                    <label for="meetingFrequency">
-                        Meeting Frequency
-                    </label>
-
-                    <input
-                        type="text"
-                        id="meetingFrequency"
-                        name="meeting_frequency"
-                        value="<?= e($formData['meeting_frequency']) ?>"
-                        placeholder="e.g. Weekly, Monthly"
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="experienceRequirement">
-                        Experience Requirement
-                    </label>
-
-                    <textarea
-                        id="experienceRequirement"
-                        name="exp_requirement"
-                        rows="3"
-                        placeholder="Describe the experience required..."
-                    ><?= e($formData['exp_requirement']) ?></textarea>
-
-                </div>
-
-
-                <div class="fee-fields">
-
-                    <div class="form-group">
-
-                        <label for="membershipFee">
-                            Membership Fee
-                        </label>
-
-                        <input
-                            type="number"
-                            id="membershipFee"
-                            name="membership_fee"
-                            min="0"
-                            step="0.01"
-                            value="<?= e($formData['membership_fee']) ?>"
-                            placeholder="0.00"
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="feeCurrency">
-                            Currency
-                        </label>
-
-                        <input
-                            type="text"
-                            id="feeCurrency"
-                            name="fee_currency"
-                            maxlength="3"
-                            value="<?= e($formData['fee_currency'] ?? 'BND') ?>"
-                            placeholder="BND"
-                        >
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- SOCIAL MEDIA -->
-
-            <section class="edit-section">
-
-                <div class="section-heading">
-
-                    <div>
-                        <h2>Social Media</h2>
-
-                        <p>
-                            Manage your club's social media accounts.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        id="addSocialLink"
-                        class="add-social-btn"
-                    >
-                        + Add Link
-                    </button>
-
-                </div>
-
-
-                <div id="socialLinksContainer">
-
-                    <?php if (!empty($formSocialLinks)): ?>
-
-                        <?php foreach ($formSocialLinks as $index => $social): ?>
-
-                            <div class="social-link-row">
-
-                                <div class="form-group">
-
-                                    <label>Platform</label>
-
-                                    <select
-                                        name="social_links[<?= $index ?>][platform]"
-                                    >
-
-                                        <option value="">Select platform</option>
-
-                                        <?php
-                                        $platforms = [
-                                            'instagram',
-                                            'tiktok',
-                                            'facebook',
-                                            'youtube',
-                                            'twitter',
-                                            'linkedin',
-                                            'whatsapp'
-                                        ];
-
-                                        if (
-                                            !in_array(
-                                                strtolower($social['platform']),
-                                                $platforms,
-                                                true
-                                            )
-                                        ) {
-                                            $platforms[] = strtolower($social['platform']);
-                                        }
-                                        ?>
-
-                                        <?php foreach ($platforms as $platform): ?>
-
-                                            <option
-                                                value="<?= e($platform) ?>"
-                                                <?= strtolower($social['platform']) === $platform ? 'selected' : '' ?>
-                                            >
-                                                <?= e(ucfirst($platform)) ?>
-                                            </option>
-
-                                        <?php endforeach; ?>
-
-                                    </select>
-
-                                </div>
-
-
-                                <div class="form-group">
-
-                                    <label>Account Name</label>
-
-                                    <input
-                                        type="text"
-                                        name="social_links[<?= $index ?>][social_media_name]"
-                                        value="<?= e($social['social_media_name']) ?>"
-                                        placeholder="@username"
-                                    >
-
-                                </div>
-
-
-                                <div class="form-group">
-
-                                    <label>Account URL</label>
-
-                                    <input
-                                        type="url"
-                                        name="social_links[<?= $index ?>][account_url]"
-                                        value="<?= e($social['account_url']) ?>"
-                                        placeholder="https://..."
-                                    >
-
-                                </div>
-
-
-                                <button
-                                    type="button"
-                                    class="remove-social-btn"
-                                >
-                                    Remove
-                                </button>
-
-                            </div>
-
-                        <?php endforeach; ?>
-
-                    <?php endif; ?>
-
-                </div>
-
-
-                <p class="social-empty-message"
-                   id="socialEmptyMessage"
-                   <?= !empty($formSocialLinks) ? 'hidden' : '' ?>
-                >
-                    No social media links added yet.
-                </p>
-
-            </section>
-
-
-            <!-- FORM ACTIONS -->
-
-            <div class="edit-form-actions">
-
-                <a
-                    href="com-admin.php?id=<?= $clubId ?>"
-                    class="cancel-btn"
-                >
-                    Cancel
-                </a>
-
-                <button
-                    type="submit"
-                    class="save-btn"
-                >
-                    Save Changes
-                </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
-</main>
-
-
-<?php pageFooter(); ?>
-
-</body>
-</html>
+// ======================================
+// UPDATE DATABASE
+// ======================================
+
+try {
+
+    $pdo->beginTransaction();
+
+    // ----------------------------------
+    // UPDATE CLUB DETAILS
+    // ----------------------------------
+
+    $updateClub = $pdo->prepare("
+        UPDATE public.club
+        SET
+            club_name = :club_name,
+            description = :description,
+            activities = :activities,
+            exp_requirement = :exp_requirement,
+            exp_level = :exp_level,
+            membership_fee = :membership_fee,
+            fee_currency = :fee_currency
+        WHERE club_id = :club_id
+    ");
+
+    $updateClub->execute([
+        'club_name' => $clubName,
+        'description' => $description,
+        'activities' => $activities,
+        'exp_requirement' => $expRequirement ? 'true' : 'false',
+        'exp_level' => $expLevel,
+        'membership_fee' => $membershipFee,
+        'fee_currency' => $feeCurrency,
+        'club_id' => $clubId
+    ]);
+
+    // ----------------------------------
+    // UPDATE MEETING SCHEDULES
+    // ----------------------------------
+
+    $deleteSchedules = $pdo->prepare("
+        DELETE FROM public.club_meeting_schedule
+        WHERE club_id = :club_id
+    ");
+
+    $deleteSchedules->execute([
+        'club_id' => $clubId
+    ]);
+
+    if (!empty($cleanMeetingSchedules)) {
+
+        $insertSchedule = $pdo->prepare("
+            INSERT INTO public.club_meeting_schedule
+            (
+                club_id,
+                meeting_frequency,
+                meeting_day,
+                start_time,
+                end_time,
+                custom_schedule
+            )
+            VALUES
+            (
+                :club_id,
+                :meeting_frequency,
+                :meeting_day,
+                :start_time,
+                :end_time,
+                :custom_schedule
+            )
+        ");
+
+        foreach ($cleanMeetingSchedules as $schedule) {
+
+            $insertSchedule->execute([
+                'club_id' => $clubId,
+                'meeting_frequency' => $meetingFrequency,
+                'meeting_day' => $schedule['meeting_day'],
+                'start_time' => $schedule['start_time'],
+                'end_time' => $schedule['end_time'],
+                'custom_schedule' => $schedule['custom_schedule']
+            ]);
+
+        }
+
+    }
+
+    // ----------------------------------
+    // UPDATE SOCIAL MEDIA LINKS
+    // ----------------------------------
+
+    $deleteSocial = $pdo->prepare("
+        DELETE FROM public.club_social_media
+        WHERE club_id = :club_id
+    ");
+
+    $deleteSocial->execute([
+        'club_id' => $clubId
+    ]);
+
+    if (!empty($cleanSocialLinks)) {
+
+        $insertSocial = $pdo->prepare("
+            INSERT INTO public.club_social_media
+            (
+                club_id,
+                platform,
+                social_media_name,
+                account_url
+            )
+            VALUES
+            (
+                :club_id,
+                :platform,
+                :social_media_name,
+                :account_url
+            )
+        ");
+
+        foreach ($cleanSocialLinks as $social) {
+
+            $insertSocial->execute([
+                'club_id' => $clubId,
+                'platform' => $social['platform'],
+                'social_media_name' => $social['social_media_name'],
+                'account_url' => $social['account_url']
+            ]);
+
+        }
+
+    }
+
+    // ----------------------------------
+    // UPDATE CLUB IMAGE
+    // ----------------------------------
+
+    if ($newImagePath !== null) {
+
+        $resetImages = $pdo->prepare("
+            UPDATE public.club_image
+            SET is_primary = FALSE
+            WHERE club_id = :club_id
+        ");
+
+        $resetImages->execute([
+            'club_id' => $clubId
+        ]);
+
+        $existingImageStmt = $pdo->prepare("
+            SELECT image_id
+            FROM public.club_image
+            WHERE club_id = :club_id
+            ORDER BY
+                uploaded_at DESC,
+                image_id DESC
+            LIMIT 1
+        ");
+
+        $existingImageStmt->execute([
+            'club_id' => $clubId
+        ]);
+
+        $existingImage = $existingImageStmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($existingImage) {
+
+            $updateImage = $pdo->prepare("
+                UPDATE public.club_image
+                SET
+                    storage_path = :storage_path,
+                    caption = '',
+                    is_primary = TRUE,
+                    uploaded_at = CURRENT_TIMESTAMP
+                WHERE image_id = :image_id
+            ");
+
+            $updateImage->execute([
+                'storage_path' => $newImagePath,
+                'image_id' => $existingImage['image_id']
+            ]);
+
+        } else {
+
+            $insertImage = $pdo->prepare("
+                INSERT INTO public.club_image
+                (
+                    club_id,
+                    storage_path,
+                    caption,
+                    is_primary
+                )
+                VALUES
+                (
+                    :club_id,
+                    :storage_path,
+                    '',
+                    TRUE
+                )
+            ");
+
+            $insertImage->execute([
+                'club_id' => $clubId,
+                'storage_path' => $newImagePath
+            ]);
+
+        }
+
+    }
+
+    // ----------------------------------
+    // COMMIT TRANSACTION
+    // ----------------------------------
+
+    $pdo->commit();
+
+    // ----------------------------------
+    // DELETE OLD IMAGE FILE
+    // ----------------------------------
+
+    if (
+        $newImagePath !== null &&
+        !empty($oldImagePath) &&
+        strpos($oldImagePath, 'uploads/clubs/') === 0
+    ) {
+
+        $oldFile = __DIR__ . '/../' . $oldImagePath;
+
+        if (is_file($oldFile)) {
+            unlink($oldFile);
+        }
+
+    }
+
+    // ----------------------------------
+    // SUCCESS RESPONSE
+    // ----------------------------------
+
+    sendJsonResponse(
+        true,
+        'Club details updated successfully.'
+    );
+
+} catch (Throwable $e) {
+
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+
+    if (
+        $newImagePath !== null &&
+        is_file(__DIR__ . '/../' . $newImagePath)
+    ) {
+
+        unlink(__DIR__ . '/../' . $newImagePath);
+
+    }
+
+    error_log($e->getMessage());
+
+    sendJsonResponse(
+        false,
+        'Something went wrong while saving the club details. Please try again.',
+        500
+    );
+
+}

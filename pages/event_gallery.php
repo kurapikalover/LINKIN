@@ -1,31 +1,36 @@
 
-<section class="event-gallery-section">
+<?php if (!empty($galleryImages)): ?>
 
-    <h2>Take a closer look</h2>
+    <section class="event-gallery-section">
 
-    <div class="event-gallery">
+        <h2>Take a closer look</h2>
 
-        <!-- Gallery image placeholder 1 -->
-        <div class="gallery-image">
-            <span class="material-symbols-outlined" aria-hidden="true">
-                image
-            </span>
+        <div class="event-gallery">
+
+            <?php foreach ($galleryImages as $image): ?>
+
+                <?php
+                $imagePath = '../' . ltrim($image['image_url'], '/');
+                ?>
+
+                <button
+                    type="button"
+                    class="gallery-image lightbox-trigger"
+                    data-image="<?= escapeHTML($imagePath) ?>"
+                    aria-label="Enlarge event gallery image"
+                >
+
+                    <img
+                        src="<?= escapeHTML($imagePath) ?>"
+                        alt="Additional photo of the event"
+                    >
+
+                </button>
+
+            <?php endforeach; ?>
+
         </div>
 
-        <!-- Gallery image placeholder 2 -->
-        <div class="gallery-image">
-            <span class="material-symbols-outlined" aria-hidden="true">
-                image
-            </span>
-        </div>
+    </section>
 
-        <!-- Gallery image placeholder 3 -->
-        <div class="gallery-image">
-            <span class="material-symbols-outlined" aria-hidden="true">
-                image
-            </span>
-        </div>
-
-    </div>
-
-</section>
+<?php endif; ?>

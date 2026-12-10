@@ -143,7 +143,7 @@ try {
                                     <?php if (!empty($event['event_image'])): ?>
 
                                         <img
-                                            src="<?= escapeHtml($event['event_image']) ?>"
+                                            src="../<?= escapeHtml(ltrim($event['event_image'], '/')) ?>"
                                             alt="<?= escapeHtml($event['event_name']) ?>"
                                         >
 

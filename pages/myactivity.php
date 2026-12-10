@@ -72,6 +72,7 @@ $memberships = $membershipStmt->fetchAll(PDO::FETCH_ASSOC);
 
 
 // Retrieve events from clubs the student belongs to.
+// Exclude archived events.
 $eventStmt = $pdo->prepare(
     "SELECT DISTINCT
         e.event_id,
@@ -89,6 +90,7 @@ $eventStmt = $pdo->prepare(
         ON e.club_id = m.club_id
     WHERE m.user_id = :user_id
       AND m.membership_status = 'Enrolled'
+      AND LOWER(e.event_status) <> 'archived'
     ORDER BY e.start_date ASC"
 );
 
@@ -97,7 +99,6 @@ $eventStmt->execute([
 ]);
 
 $events = $eventStmt->fetchAll(PDO::FETCH_ASSOC);
-
 ?>
 
 <!DOCTYPE html>
