@@ -186,6 +186,13 @@
     --type-color: #ff8db9;
 }
 
+/* added achievement punya color */
+.info-notification.achievement {
+   --type-color: rgb(184, 184, 6);
+}
+/* added request punya color */
+.info-notification.request { --type-color: #2e7d6b; }
+
 /* =========================
    NOTIFICATION ICON
 ========================= */
