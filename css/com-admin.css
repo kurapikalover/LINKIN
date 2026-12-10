@@ -1,4 +1,9 @@
 
+/* =====================================================
+   COMMITTEE ADMIN - MAIN STYLES
+===================================================== */
+
+
 /* =========================
    NAVIGATION TABS
 ========================= */
@@ -13,7 +18,6 @@
     text-decoration: none;
 }
 
-/* HOME TAB */
 .tab-icon {
     width: 40px;
     height: 36px;
@@ -25,25 +29,21 @@
     color: var(--white);
 }
 
-/* HOME TAB ACTIVE */
 .tab-icon.active {
     background: var(--orange);
     color: var(--white);
 }
 
-/* COMMITTEE ADMIN TAB */
 .committee-admin-dropdown .tab-icon {
     background: var(--dark-grey);
     color: var(--white);
     transition: background-color 0.2s ease;
 }
 
-/* COMMITTEE ADMIN HOVER */
 .committee-admin-dropdown .tab-icon:hover {
     background: #5a5d63;
 }
 
-/* COMMITTEE ADMIN ACTIVE */
 .committee-admin-dropdown .tab-icon.active {
     background: var(--orange);
     color: var(--white);
@@ -199,43 +199,6 @@
     margin: 0 0 12px;
 }
 
-/* MEMBER TABLE */
-.table-wrap {
-    max-height: 380px;
-    overflow-y: auto;
-    background: #fff;
-    border-radius: 16px;
-    scrollbar-width: thin;
-    scrollbar-color: #8EACD6 #F1F5FA;
-}
-
-.table-wrap table {
-    width: 100%;
-    border-collapse: collapse;
-    color: #0f4a89;
-}
-
-.table-wrap th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    background: #bcdcff;
-    text-align: left;
-}
-
-.table-wrap th,
-.table-wrap td {
-    padding: 11px 12px;
-}
-
-.table-wrap td {
-    border-top: 1px solid #dbe9f7;
-}
-
-.table-wrap tbody tr:hover {
-    background: #F1F6FC;
-}
-
 
 /* =========================
    MEMBER SEARCH AND FILTERS
@@ -279,6 +242,211 @@
 
 
 /* =========================
+   MAIN MEMBER TABLE
+========================= */
+
+.table-wrap {
+    max-height: 380px;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #8EACD6 #F1F5FA;
+}
+
+.table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #0f4a89;
+}
+
+.table-wrap th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #bcdcff;
+    text-align: left;
+}
+
+.table-wrap th,
+.table-wrap td {
+    padding: 11px 12px;
+}
+
+.table-wrap td {
+    border-top: 1px solid #dbe9f7;
+}
+
+.table-wrap tbody tr:hover {
+    background: #F1F6FC;
+}
+
+.member-row {
+    transition: background-color 0.2s ease;
+}
+
+
+/* =========================
+   VIEW ALL MEMBERS BUTTON
+========================= */
+
+.view-all-members-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.view-all-members-btn {
+    background: #fff;
+    color: #0f4a89;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.view-all-members-btn:hover {
+    background: #bcdcff;
+    transform: translateY(-2px);
+}
+
+.view-all-members-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   FULL MEMBER TABLE
+========================= */
+
+.all-members-section {
+    margin-top: 22px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #dbe9f7;
+    border-radius: 24px;
+    box-shadow: 0 3px 10px rgba(23, 42, 70, 0.08);
+    scroll-margin-top: 20px;
+}
+
+.all-members-section[hidden] {
+    display: none;
+}
+
+.all-members-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.all-members-header h2 {
+    margin: 0;
+    color: #0f4a89;
+    font-size: 20px;
+}
+
+.all-members-header p {
+    margin: 5px 0 0;
+    color: #696767;
+    font-size: 13px;
+}
+
+.member-count {
+    flex-shrink: 0;
+    background: #EAF2FC;
+    color: #0f4a89;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.all-members-table-wrap {
+    width: 100%;
+    max-height: 480px;
+    overflow: auto;
+    border: 1px solid #dbe9f7;
+    border-radius: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #8EACD6 #F1F5FA;
+}
+
+.all-members-table-wrap table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    color: #172A46;
+}
+
+.all-members-table-wrap th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #bcdcff;
+    color: #0f4a89;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.all-members-table-wrap th,
+.all-members-table-wrap td {
+    padding: 13px 14px;
+}
+
+.all-members-table-wrap td {
+    border-top: 1px solid #dbe9f7;
+    font-size: 13px;
+}
+
+.all-members-table-wrap tbody tr {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.all-members-table-wrap tbody tr:hover {
+    background: #F1F6FC;
+}
+
+.all-members-table-wrap tbody tr:focus-visible {
+    outline: 2px solid #426fb1;
+    outline-offset: -2px;
+    background: #F1F6FC;
+}
+
+
+/* MEMBER ADMIN STATUS */
+
+.member-admin-status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.member-admin-status.is-admin {
+    background: #E5F5EA;
+    color: #287A3D;
+}
+
+.member-admin-status.not-admin {
+    background: #EAF2FC;
+    color: #426fb1;
+}
+
+
+/* =========================
    RIGHT SIDE
 ========================= */
 
@@ -288,7 +456,6 @@
     gap: 12px;
 }
 
-/* SIDE BUTTONS */
 .side-btn {
     display: block;
     text-align: center;
@@ -320,7 +487,6 @@
     box-shadow: 0 3px 10px rgba(23, 42, 70, 0.08);
 }
 
-/* EVENTS HEADER */
 .events-header {
     display: flex;
     justify-content: space-between;
@@ -333,7 +499,6 @@
     font-size: 16px;
 }
 
-/* ADD EVENT BUTTON */
 .addbtn {
     width: 30px;
     height: 30px;
@@ -405,7 +570,6 @@
     width: 100%;
 }
 
-/* SECTION HEADING */
 .event-section-title {
     margin: 0 0 10px;
     font-size: 14px;
@@ -413,7 +577,6 @@
     color: #fff;
 }
 
-/* PAST EVENTS SECTION */
 .past-events-section {
     margin-top: 16px;
     padding-top: 14px;
@@ -433,7 +596,6 @@
     padding-right: 4px;
 }
 
-/* SHOW APPROXIMATELY TWO EVENT CARDS */
 .event-scroll-list {
     max-height: 300px;
     overflow-y: auto;
@@ -442,7 +604,6 @@
     scrollbar-color: #D0D0D0 #696969;
 }
 
-/* CHROME / EDGE SCROLLBAR */
 .event-scroll-list::-webkit-scrollbar {
     width: 6px;
 }
@@ -461,7 +622,6 @@
     background: #bcdcff;
 }
 
-/* EVENT CARD */
 .event-details {
     flex-shrink: 0;
     background: #fff;
@@ -486,14 +646,17 @@
     overflow-wrap: anywhere;
 }
 
-/* EVENT DESCRIPTION */
 .event-description {
     color: #696767;
     font-size: 12px;
     margin-top: 8px !important;
 }
 
-/* EVENT STATUS */
+
+/* =========================
+   EVENT STATUS
+========================= */
+
 .event-status {
     display: inline-block;
     background: #EAF2FC;
@@ -505,7 +668,6 @@
     margin-top: 5px;
 }
 
-/* STATUS COLOURS */
 .event-status.upcoming {
     background: #EAF2FC;
     color: #0f4a89;
@@ -531,7 +693,6 @@
     color: #777777;
 }
 
-/* EMPTY EVENT MESSAGE */
 .no-events {
     font-size: 13px;
     text-align: center;
@@ -539,7 +700,6 @@
     margin: 0;
 }
 
-/* SHARED SEARCH EMPTY MESSAGE */
 .event-no-results {
     color: #fff;
     font-size: 13px;
@@ -557,7 +717,6 @@
    PAST & CANCELLED DROPDOWN
 ========================= */
 
-/* DROPDOWN TOGGLE */
 .past-events-toggle {
     width: 100%;
     display: flex;
@@ -578,7 +737,6 @@
     color: #bcdcff;
 }
 
-/* DROPDOWN ARROW */
 .dropdown-arrow {
     color: #fff;
     transition: transform 0.2s ease;
@@ -588,7 +746,6 @@
     transform: rotate(180deg);
 }
 
-/* DROPDOWN CONTENT */
 .past-events-content {
     margin-top: 10px;
 }
@@ -610,7 +767,10 @@
     margin-top: 12px;
 }
 
-/* VIEW EVENT BUTTON */
+.event-actions form {
+    margin: 0;
+}
+
 .view-eventbtn {
     display: inline-block;
     background: #426fb1;
@@ -629,12 +789,6 @@
     transform: translateY(-2px);
 }
 
-/* DELETE EVENT FORM */
-.event-actions form {
-    margin: 0;
-}
-
-/* DELETE EVENT BUTTON */
 .delete-eventbtn {
     display: inline-block;
     background: #FCE8E8;
@@ -665,34 +819,37 @@
 
 
 /* =========================
-   SUCCESS MESSAGE
+   SUCCESS AND ERROR MESSAGES
 ========================= */
 
-.event-success {
+.event-success,
+.event-error {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-
-    background: #E7F5EA;
-    color: #287A3D;
-
     padding: 12px 16px;
     border-radius: 12px;
     margin-bottom: 15px;
-
     font-size: 14px;
 }
 
-/* CLOSE SUCCESS MESSAGE BUTTON */
+.event-success {
+    background: #E7F5EA;
+    color: #287A3D;
+}
+
+.event-error {
+    background: #FCE8E8;
+    color: #B42318;
+}
+
 .close-success {
     background: transparent;
     border: none;
-
-    color: #287A3D;
+    color: inherit;
     font-size: 22px;
     font-weight: 600;
-
     cursor: pointer;
     padding: 0 4px;
     line-height: 1;
@@ -700,7 +857,7 @@
 }
 
 .close-success:hover {
-    color: #175C2A;
+    filter: brightness(0.75);
 }
 
 
@@ -712,37 +869,28 @@
     position: fixed;
     inset: 0;
     background: rgba(23, 42, 70, 0.55);
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     z-index: 9999;
     padding: 20px;
 }
 
-/* HIDE MODAL */
 .delete-modal[hidden] {
     display: none;
 }
 
-/* MODAL BOX */
 .delete-modal-content {
     background: #fff;
     width: 100%;
     max-width: 400px;
-
     padding: 30px;
     border-radius: 20px;
-
     text-align: center;
-
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-
     animation: deleteModalAppear 0.2s ease;
 }
 
-/* MODAL TITLE */
 .delete-modal-content h2 {
     color: #0f4a89;
     font-size: 21px;
@@ -750,7 +898,6 @@
     margin: 0 0 12px;
 }
 
-/* MODAL MESSAGE */
 .delete-modal-content p {
     color: #696767;
     font-size: 13px;
@@ -758,32 +905,25 @@
     margin: 0 0 25px;
 }
 
-/* MODAL BUTTON CONTAINER */
 .delete-modal-actions {
     display: flex;
     justify-content: center;
     gap: 12px;
 }
 
-/* BOTH MODAL BUTTONS */
 .delete-modal-actions button {
     flex: 1;
     padding: 10px;
-
     border: none;
     border-radius: 10px;
-
     font-family: 'Poppins', sans-serif;
     font-size: 13px;
     font-weight: 600;
-
     cursor: pointer;
-
     transition: background-color 0.2s ease,
                 transform 0.2s ease;
 }
 
-/* CANCEL BUTTON */
 .cancel-delete {
     background: #EAF0F8;
     color: #172A46;
@@ -793,7 +933,6 @@
     background: #D7E3F2;
 }
 
-/* CONFIRM DELETE BUTTON */
 .confirm-delete {
     background: #426fb1;
     color: #fff;
@@ -804,7 +943,11 @@
     transform: translateY(-2px);
 }
 
-/* MODAL ANIMATION */
+.confirm-delete:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
 @keyframes deleteModalAppear {
     from {
         opacity: 0;
@@ -815,6 +958,205 @@
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+
+/* =========================
+   MEMBER DETAILS MODAL
+========================= */
+
+.member-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(23, 42, 70, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.member-modal[hidden] {
+    display: none;
+}
+
+.member-modal-content {
+    position: relative;
+    background: #fff;
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    animation: deleteModalAppear 0.2s ease;
+}
+
+.member-modal-content h2 {
+    margin: 0 40px 22px 0;
+    color: #0f4a89;
+    font-size: 21px;
+}
+
+
+/* CLOSE BUTTON */
+
+.member-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: #EAF0F8;
+    color: #172A46;
+    border: none;
+    border-radius: 50%;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.member-modal-close:hover {
+    background: #D7E3F2;
+}
+
+
+/* MEMBER DETAILS */
+
+.member-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.member-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.member-detail-item span {
+    color: #696767;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.member-detail-item p {
+    margin: 0;
+    padding: 11px 13px;
+    background: #F1F6FC;
+    border: 1px solid #dbe9f7;
+    border-radius: 10px;
+    color: #172A46;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* MOBILE NUMBER FIELD */
+
+.member-mobile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 18px;
+}
+
+.member-mobile-field label {
+    color: #696767;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.member-mobile-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    background: #F1F6FC;
+    border: 1px solid #dbe9f7;
+    border-radius: 10px;
+    color: #172A46;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+.member-mobile-field input:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.member-mobile-field input:not(:disabled) {
+    background: #fff;
+    border-color: #426fb1;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(66, 111, 177, 0.12);
+}
+
+.member-mobile-note {
+    margin: 0;
+    color: #858D99;
+    font-size: 11px;
+}
+
+
+/* MODAL ACTIONS */
+
+.member-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.member-modal-actions button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.member-edit-btn {
+    background: #426fb1;
+    color: #fff;
+}
+
+.member-edit-btn:hover {
+    background: #263F63;
+    transform: translateY(-2px);
+}
+
+.member-save-btn {
+    background: #287A3D;
+    color: #fff;
+}
+
+.member-save-btn:hover {
+    background: #175C2A;
+    transform: translateY(-2px);
+}
+
+.member-cancel-btn {
+    background: #EAF0F8;
+    color: #172A46;
+}
+
+.member-cancel-btn:hover {
+    background: #D7E3F2;
+}
+
+.member-modal-actions button[hidden] {
+    display: none;
 }
 
 
@@ -837,6 +1179,7 @@
     .upcoming-events {
         grid-column: 1 / -1;
     }
+
 }
 
 @media (max-width: 700px) {
@@ -877,6 +1220,53 @@
     .event-scroll-list {
         max-height: 300px;
     }
+
+    .all-members-section {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .all-members-header {
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .member-modal {
+        padding: 12px;
+    }
+
+    .member-modal-content {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .member-modal-content h2 {
+        font-size: 18px;
+    }
+
+    .member-modal-actions {
+        flex-direction: column;
+    }
+
+    .member-modal-actions button {
+        width: 100%;
+    }
+
+    .all-members-header {
+        flex-direction: column;
+    }
+
+    .view-all-members-wrapper {
+        justify-content: stretch;
+    }
+
+    .view-all-members-btn {
+        width: 100%;
+    }
+
 }
 
 @media (max-width: 400px) {
@@ -896,4 +1286,1180 @@
     .past-events-toggle {
         font-size: 14px;
     }
+
+}
+
+
+/* =====================================================
+   CLUB FEEDBACK
+   MATCH SYSTEM ADMIN FEEDBACK DESIGN
+===================================================== */
+
+#clubFeedback.view-feedback {
+    margin-top: 28px;
+    padding: 24px;
+    background: #F1F6FC;
+    border: 1px solid #dbe9f7;
+    border-radius: 24px;
+    box-shadow: 0 3px 10px rgba(23, 42, 70, 0.08);
+    scroll-margin-top: 20px;
+}
+
+
+/* =========================
+   FEEDBACK HEADING
+========================= */
+
+#clubFeedback .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#clubFeedback .section-heading h2 {
+    margin: 0;
+    color: #172A46;
+    font-size: 21px;
+}
+
+#clubFeedback .section-heading p {
+    margin: 5px 0 0;
+    color: #858D99;
+    font-size: 13px;
+}
+
+#clubFeedback .section-icon {
+    color: #426fb1;
+}
+
+
+/* =========================
+   FEEDBACK STATUS TABS
+========================= */
+
+#clubFeedback .feedback-status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #dbe9f7;
+}
+
+#clubFeedback .feedback-status-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    background: #ffffff;
+    color: #426fb1;
+    border: 1px solid #dbe9f7;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+#clubFeedback .feedback-status-tab:hover {
+    background: #E3EFFC;
+}
+
+#clubFeedback .feedback-status-tab.active {
+    background: #426fb1;
+    color: #ffffff;
+    border-color: #426fb1;
+}
+
+#clubFeedback .feedback-tab-count {
+    min-width: 20px;
+    height: 20px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 5px;
+    background: #EAF2FC;
+    color: #426fb1;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#clubFeedback .feedback-status-tab.active .feedback-tab-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+
+/* =========================
+   FEEDBACK SEARCH
+========================= */
+
+#clubFeedback .feedback-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0;
+    padding: 9px 12px;
+    background: #ffffff;
+    border: 1px solid #C7D4E5;
+    border-radius: 12px;
+}
+
+#clubFeedback .feedback-search > span {
+    color: #858D99;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+#clubFeedback .feedback-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #172A46;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+}
+
+#clubFeedback .feedback-search input::placeholder {
+    color: #858D99;
+}
+
+#clubFeedback .feedback-search:focus-within {
+    border-color: #426fb1;
+    box-shadow: 0 0 0 2px rgba(66, 111, 177, 0.12);
+}
+
+#clubFeedback .feedback-search button {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    background: #426fb1;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#clubFeedback .feedback-search button:hover {
+    background: #263F63;
+}
+
+#clubFeedback .feedback-clear-search {
+    flex-shrink: 0;
+    color: #426fb1;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#clubFeedback .feedback-clear-search:hover {
+    color: #172A46;
+    text-decoration: underline;
+}
+
+
+/* =========================
+   FEEDBACK LIST
+========================= */
+
+#clubFeedback .feedback-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#clubFeedback .feedback-content {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dbe9f7;
+    border-radius: 17px;
+    box-shadow: 0 2px 6px rgba(23, 42, 70, 0.05);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#clubFeedback .feedback-content:hover {
+    border-color: #bcdcff;
+    box-shadow: 0 4px 12px rgba(23, 42, 70, 0.08);
+}
+
+#clubFeedback .feedback-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+#clubFeedback .feedback-details {
+    flex: 1;
+    min-width: 0;
+}
+
+#clubFeedback .feedback-top h3,
+#clubFeedback .feedback-title {
+    margin: 0 0 7px;
+    color: #172A46;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#clubFeedback .feedback-submitter {
+    margin: 0;
+    color: #696767;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#clubFeedback .feedback-submitter span {
+    color: #858D99;
+}
+
+#clubFeedback .feedback-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#clubFeedback .feedback-date {
+    color: #858D99;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   FEEDBACK STATUS BADGES
+========================= */
+
+#clubFeedback .feedback-status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#clubFeedback .feedback-status.status-pending {
+    background: #FFF3D6;
+    color: #946200;
+}
+
+#clubFeedback .feedback-status.status-reviewed {
+    background: #E5F5EA;
+    color: #287A3D;
+}
+
+#clubFeedback .feedback-status.status-archived {
+    background: #EEEEEE;
+    color: #696767;
+}
+
+
+/* =========================
+   FEEDBACK TEXT
+========================= */
+
+#clubFeedback .feedback-text {
+    margin-top: 17px;
+    padding: 14px 16px;
+    background: #F8FAFD;
+    border: 1px solid #edf1f7;
+    border-radius: 12px;
+    color: #172A46;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   FEEDBACK ATTACHMENTS
+========================= */
+
+#clubFeedback .feedback-attachment-toggle {
+    margin-top: 14px;
+    border: 1px solid #dbe9f7;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#clubFeedback .feedback-attachment-toggle summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #F8FAFD;
+    color: #426fb1;
+    cursor: pointer;
+    list-style: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#clubFeedback .feedback-attachment-toggle summary::-webkit-details-marker {
+    display: none;
+}
+
+#clubFeedback .attachment-summary-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+#clubFeedback .attachment-main-icon {
+    font-size: 19px;
+}
+
+#clubFeedback .attachment-summary-text {
+    color: #172A46;
+}
+
+#clubFeedback .attachment-expand-icon {
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+#clubFeedback .feedback-attachment-toggle[open] .attachment-expand-icon {
+    transform: rotate(180deg);
+}
+
+#clubFeedback .feedback-attachment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background: #ffffff;
+}
+
+#clubFeedback .feedback-attachment-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 10px;
+    background: #F8FAFD;
+    border: 1px solid #edf1f7;
+    border-radius: 10px;
+}
+
+#clubFeedback .attachment-preview {
+    display: block;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #dbe9f7;
+}
+
+#clubFeedback .attachment-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#clubFeedback .attachment-file-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #426fb1;
+    background: #EAF2FC;
+    border-radius: 9px;
+    font-size: 24px;
+}
+
+#clubFeedback .attachment-file-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+}
+
+#clubFeedback .attachment-file-name {
+    color: #172A46;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#clubFeedback .attachment-file-type {
+    color: #858D99;
+    font-size: 10px;
+}
+
+#clubFeedback .attachment-open-btn {
+    flex-shrink: 0;
+    padding: 7px 13px;
+    background: #426fb1;
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+#clubFeedback .attachment-open-btn:hover {
+    background: #263F63;
+}
+
+#clubFeedback .attachment-missing-message {
+    color: #B42318;
+    font-size: 11px;
+}
+
+
+/* =========================
+   FEEDBACK ACTION BUTTONS
+========================= */
+
+#clubFeedback .feedback-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+#clubFeedback .feedback-actions form {
+    margin: 0;
+}
+
+#clubFeedback .feedback-actions button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+#clubFeedback .reviewed-btn {
+    background: #E5F5EA;
+    color: #287A3D;
+}
+
+#clubFeedback .reviewed-btn:hover {
+    background: #287A3D;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#clubFeedback .archive-btn {
+    background: #FCE8E8;
+    color: #B42318;
+}
+
+#clubFeedback .archive-btn:hover {
+    background: #B42318;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#clubFeedback .feedback-actions .material-symbols-outlined {
+    font-size: 15px;
+}
+
+
+/* =========================
+   NO FEEDBACK
+========================= */
+
+#clubFeedback .no-feedback {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 180px;
+    padding: 25px;
+    background: #F8FAFD;
+    border: 1px dashed #C7D4E5;
+    border-radius: 16px;
+    text-align: center;
+}
+
+#clubFeedback .no-feedback > span {
+    color: #8EACD6;
+    font-size: 38px;
+}
+
+#clubFeedback .no-feedback p {
+    margin: 0;
+    color: #696767;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   FEEDBACK CONFIRMATION MODAL
+===================================================== */
+
+.confirmation-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.confirmation-modal[hidden] {
+    display: none;
+}
+
+.confirmation-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(23, 42, 70, 0.6);
+}
+
+.confirmation-modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 410px;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    animation: deleteModalAppear 0.2s ease;
+}
+
+.confirmation-modal-icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 16px;
+    background: #EAF2FC;
+    color: #426fb1;
+    border-radius: 50%;
+}
+
+.confirmation-modal-icon span {
+    font-size: 30px;
+}
+
+.confirmation-modal-icon.archive-confirm {
+    background: #FCE8E8;
+    color: #B42318;
+}
+
+.confirmation-modal-content h2 {
+    margin: 0 0 10px;
+    color: #172A46;
+    font-size: 20px;
+}
+
+.confirmation-modal-content p {
+    margin: 0 0 24px;
+    color: #696767;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.confirmation-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.confirmation-modal-actions button {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.confirmation-cancel-btn {
+    background: #EAF0F8;
+    color: #172A46;
+}
+
+.confirmation-cancel-btn:hover {
+    background: #D7E3F2;
+}
+
+.confirmation-submit-btn {
+    background: #426fb1;
+    color: #ffffff;
+}
+
+.confirmation-submit-btn:hover {
+    background: #263F63;
+    transform: translateY(-2px);
+}
+
+.confirmation-submit-btn.archive-confirm-btn {
+    background: #B42318;
+}
+
+.confirmation-submit-btn.archive-confirm-btn:hover {
+    background: #8F1D14;
+}
+
+.confirmation-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+
+/* =========================
+   MODAL BODY SCROLL
+========================= */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   FEEDBACK RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 700px) {
+
+    #clubFeedback.view-feedback {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    #clubFeedback .feedback-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #clubFeedback .feedback-meta {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    #clubFeedback .feedback-search {
+        flex-wrap: wrap;
+    }
+
+    #clubFeedback .feedback-search input {
+        min-width: 0;
+    }
+
+    #clubFeedback .feedback-search button {
+        margin-left: auto;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    #clubFeedback.view-feedback {
+        padding: 15px;
+    }
+
+    #clubFeedback .section-heading h2 {
+        font-size: 19px;
+    }
+
+    #clubFeedback .feedback-status-tabs {
+        gap: 7px;
+    }
+
+    #clubFeedback .feedback-status-tab {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    #clubFeedback .feedback-content {
+        padding: 15px;
+    }
+
+    #clubFeedback .feedback-title {
+        font-size: 14px;
+    }
+
+    #clubFeedback .feedback-text {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    #clubFeedback .feedback-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #clubFeedback .feedback-actions form,
+    #clubFeedback .feedback-actions button {
+        width: 100%;
+    }
+
+    #clubFeedback .feedback-attachment-item {
+        flex-wrap: wrap;
+    }
+
+    #clubFeedback .attachment-open-btn {
+        margin-left: auto;
+    }
+
+    .confirmation-modal-content {
+        padding: 24px 18px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    #clubFeedback .feedback-search {
+        gap: 7px;
+    }
+
+    #clubFeedback .feedback-search button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    #clubFeedback .feedback-clear-search {
+        margin-left: auto;
+    }
+
+    .confirmation-modal-actions {
+        flex-direction: column;
+    }
+
+}
+
+
+/* =========================================
+   MANAGE MEMBER SECTION
+========================================= */
+
+.president-member-controls {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #E5E7EB;
+}
+
+.president-member-controls[hidden] {
+    display: none;
+}
+
+.president-member-controls h3 {
+    color: #172A46;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.president-member-controls > p {
+    color: #858D99;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+/* Individual management sections */
+
+.member-management-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #F8FAFD;
+    border: 1px solid #dbe9f7;
+    border-radius: 12px;
+}
+
+.member-management-section label {
+    display: block;
+    color: #172A46;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Dropdowns */
+
+.member-management-section select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 36px 10px 12px;
+    border: 1px solid #D9DEE7;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #172A46;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.member-management-section select:focus {
+    border-color: #426FB1;
+    box-shadow: 0 0 0 3px rgba(66, 111, 177, 0.12);
+}
+
+/* Update buttons */
+
+.member-management-section button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 10px 18px;
+    min-height: 38px;
+    border: none;
+    border-radius: 999px;
+    background-color: #426FB1;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.member-management-section button:hover {
+    background-color: #263F63;
+    transform: translateY(-2px);
+}
+
+.member-management-section button:active {
+    background-color: #648BC2;
+    transform: scale(0.98);
+}
+
+/* Remove member section */
+
+.remove-member-section {
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid #F0D5D5;
+    border-radius: 12px;
+    background-color: #FFF9F9;
+}
+
+.remove-member-section h4 {
+    color: #B42318;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.remove-member-section p {
+    color: #858D99;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.remove-member-section button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid #D92D20;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    color: #D92D20;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.remove-member-section button:hover {
+    background-color: #D92D20;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.remove-member-section button:active {
+    transform: scale(0.98);
+}
+
+/* Focus accessibility */
+
+.member-management-section button:focus-visible,
+.remove-member-section button:focus-visible,
+.member-management-section select:focus-visible {
+    outline: 2px solid #426fb1;
+    outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+
+    .member-management-section button,
+    .remove-member-section button {
+        width: 100%;
+    }
+
+}
+
+
+
+/* =========================================
+   PRESIDENT - MANAGE MEMBER
+========================================= */
+
+.president-member-controls {
+    width: 100%;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid #E5E7EB;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+/* Hide controls when JavaScript hides them */
+
+#presidentMemberControls[hidden] {
+    display: none !important;
+}
+
+/* Heading */
+
+.president-member-controls .president-controls-heading {
+    margin: 0;
+}
+
+.president-member-controls .president-controls-heading h3 {
+    margin: 0 0 6px;
+    color: #172A46;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.president-member-controls .president-controls-heading p {
+    margin: 0;
+    color: #858D99;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Position and Admin Forms */
+
+.president-member-controls .president-member-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px;
+    margin: 0;
+    background: #F8FAFD;
+    border: 1px solid #DBE9F7;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* Form labels */
+
+.president-member-controls .president-member-form label {
+    display: block;
+    margin: 0;
+    color: #172A46;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Dropdowns */
+
+.president-member-controls .president-member-form select {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 35px 10px 12px;
+    margin: 0;
+    border: 1px solid #D9DEE7;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #172A46;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    box-sizing: border-box;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.president-member-controls .president-member-form select:hover {
+    border-color: #AAB8CC;
+}
+
+.president-member-controls .president-member-form select:focus {
+    border-color: #426FB1;
+    box-shadow: 0 0 0 3px rgba(66, 111, 177, 0.12);
+}
+
+/* Update buttons */
+
+.president-member-controls .president-member-form .member-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 145px;
+    min-height: 39px;
+    padding: 9px 18px;
+    margin: 2px 0 0;
+    border: none;
+    border-radius: 999px;
+    background-color: #426FB1;
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.president-member-controls .president-member-form .member-save-btn:hover {
+    background-color: #263F63;
+    transform: translateY(-2px);
+}
+
+.president-member-controls .president-member-form .member-save-btn:active {
+    background-color: #648BC2;
+    transform: scale(0.98);
+}
+
+
+/* =========================================
+   REMOVE MEMBER
+========================================= */
+
+.president-member-controls .remove-member-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 2px 0 0;
+    padding: 17px;
+    border: 1px solid #F0D5D5;
+    border-radius: 12px;
+    background-color: #FFF9F9;
+    box-sizing: border-box;
+}
+
+/* Remove Member heading, if present */
+
+.president-member-controls .remove-member-form h4 {
+    margin: 0;
+    color: #B42318;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Remove button */
+
+.president-member-controls .remove-member-form .remove-member-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 145px;
+    min-height: 39px;
+    padding: 9px 18px;
+    margin: 0;
+    border: 1px solid #D92D20;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    color: #D92D20;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.president-member-controls .remove-member-form .remove-member-btn:hover {
+    background-color: #D92D20;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.president-member-controls .remove-member-form .remove-member-btn:active {
+    transform: scale(0.98);
+}
+
+/* Explanation text */
+
+.president-member-controls .remove-member-form .remove-member-note {
+    margin: 0;
+    color: #858D99;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Keyboard focus */
+
+.president-member-controls .president-member-form button:focus-visible,
+.president-member-controls .remove-member-form button:focus-visible {
+    outline: 2px solid #426FB1;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   MANAGE MEMBER - RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .president-member-controls .president-member-form,
+    .president-member-controls .remove-member-form {
+        padding: 14px;
+    }
+
+    .president-member-controls .president-member-form .member-save-btn,
+    .president-member-controls .remove-member-form .remove-member-btn {
+        width: 100%;
+    }
+
 }

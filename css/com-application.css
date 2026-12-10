@@ -1,0 +1,854 @@
+
+/* ========================================
+   GENERAL
+======================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.committee-admin-title {
+    text-align: center;
+    margin: 0;
+    color: #0f4a89;
+}
+
+.club-name {
+    text-align: center;
+    margin: 0 0 12px;
+    color: #519bec;
+}
+
+
+/* ========================================
+   BACK BUTTON
+======================================== */
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.back-button:hover {
+    color: var(--orange);
+}
+
+
+/* ========================================
+   APPLICATION ACTION MESSAGE
+======================================== */
+
+.application-message {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 15px 0 20px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.application-message.success-message,
+.application-message.success {
+    color: #23643b;
+    background: #e8f5ec;
+    border: 1px solid #b8dfc3;
+}
+
+.application-message.error-message,
+.application-message.error {
+    color: #9b3030;
+    background: #fcecec;
+    border: 1px solid #edc1c1;
+}
+
+
+/* ========================================
+   MAIN LAYOUTS
+======================================== */
+
+.view-application-layout,
+.interviewslist-layout {
+    width: 100%;
+    min-height: 150px;
+    background-color: #519bec;
+    padding: 20px;
+    margin: 15px 0;
+    box-sizing: border-box;
+    border-radius: 40px;
+    corner-shape: squircle;
+}
+
+.interviewslist-layout {
+    background-color: #bcdcff;
+}
+
+.interviewslist-layout h1 {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+
+/* ========================================
+   SEARCH BAR
+======================================== */
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.search-input {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 20px;
+    background: var(--white);
+    box-sizing: border-box;
+}
+
+.search-icon {
+    color: #519bec;
+}
+
+.search-input input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #519bec;
+    font: 20px "Poppins", sans-serif;
+}
+
+.search-input input::placeholder {
+    color: var(--navy);
+    opacity: 0.6;
+}
+
+.filter-btn {
+    border: none;
+    background: none;
+    color: var(--white);
+    font-size: 32px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.filter-btn:hover {
+    color: var(--orange);
+}
+
+
+/* ========================================
+   APPLICATION CARDS
+======================================== */
+
+.info-application {
+    position: relative;
+    height: fit-content;
+    background-color: #fff;
+    padding: 18px 22px;
+    margin: 12px 0;
+    box-sizing: border-box;
+    border-radius: 40px;
+    corner-shape: squircle;
+}
+
+
+/* Name and application date */
+
+.inline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4px 12px;
+    width: 100%;
+}
+
+.inline-row h2 {
+    margin: 0;
+    color: #0f4a89;
+    font-size: 20px;
+}
+
+.apply-time {
+    color: #858585;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* Student information */
+
+.student-detail p {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.student-detail .p1 {
+    font-size: 20px;
+    color: #519bec;
+}
+
+.student-detail .p2 {
+    font-size: 18px;
+    color: #6F6E6E;
+}
+
+.student-detail .p3 {
+    font-size: 18px;
+    color: #6F6E6E;
+}
+
+
+/* ========================================
+   MEMBERSHIP TYPE AND ACTIONS
+======================================== */
+
+.membership-type {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.type-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.type-info .p3,
+.position-choices p {
+    margin: 0;
+}
+
+
+/* ========================================
+   POSITION RANK TABLE
+======================================== */
+
+.rank-table {
+    border-collapse: collapse;
+    font-size: 14px;
+    color: #6F6E6E;
+}
+
+.rank-table td {
+    padding: 2px 16px 2px 0;
+    text-align: left;
+}
+
+
+/* ========================================
+   INTERVIEW CARDS
+======================================== */
+
+.interview-section {
+    background-color: #fff;
+    padding: 18px 22px;
+    margin: 12px 0;
+    box-sizing: border-box;
+    border-radius: 40px;
+    corner-shape: squircle;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    row-gap: 10px;
+}
+
+
+/* Applicant details */
+
+.interviewee-details {
+    grid-column: 1;
+    min-width: 0;
+}
+
+.interviewee-details h3,
+.interview-details h3 {
+    margin: 0;
+    color: #0f4a89;
+}
+
+.interviewee-details p,
+.interview-details p,
+.position-choices p,
+.interviewers p {
+    margin: 0;
+}
+
+.interviewee-details .p1 {
+    font-size: 20px;
+    color: #519bec;
+}
+
+.interviewee-details .p2 {
+    font-size: 18px;
+    color: #6F6E6E;
+}
+
+
+/* Interview date, time and location */
+
+.interview-details {
+    grid-column: 2;
+    text-align: right;
+}
+
+.interview-details small {
+    display: block;
+    color: #6F6E6E;
+    margin-top: 3px;
+}
+
+
+/* Position choices */
+
+.position-choices {
+    grid-column: 1;
+    align-self: end;
+}
+
+
+/* Expand details button */
+
+.expand-details-btn {
+    grid-column: 2;
+    align-self: end;
+    justify-self: end;
+}
+
+
+/* ========================================
+   INTERVIEW EXTRA DETAILS
+======================================== */
+
+.interview-extra {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #e1eaf5;
+}
+
+.interview-extra[hidden] {
+    display: none !important;
+}
+
+
+/* Interviewers */
+
+.interviewers {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #6F6E6E;
+    min-width: 0;
+}
+
+.interviewers-title {
+    font-weight: bold;
+    color: #0f4a89;
+}
+
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.action-btns {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Keep separate forms on the same line */
+
+.action-btns > form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+/* Direct acceptance form */
+
+.action-btns .direct-accept-form {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex: 0 0 auto;
+    gap: 8px;
+    margin: 0;
+}
+
+
+/* ========================================
+   SELECT POSITION DROPDOWN
+======================================== */
+
+.select-position {
+    width: 180px;
+    min-width: 180px;
+    max-width: 200px;
+    box-sizing: border-box;
+
+    padding: 11px 38px 11px 14px;
+
+    background-color: #f8faff;
+    color: #172A46;
+
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    outline: none;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23426fb1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+
+    transition: all 0.2s ease;
+}
+
+.select-position:hover {
+    border-color: #9bb8dc;
+    background-color: #ffffff;
+}
+
+.select-position:focus {
+    border-color: #426fb1;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(66, 111, 177, 0.12);
+}
+
+.select-position option {
+    background-color: #ffffff;
+    color: #172A46;
+    font-family: 'Poppins', sans-serif;
+}
+
+.select-position:invalid {
+    color: #8a96a5;
+}
+
+
+/* ========================================
+   ACCEPT BUTTON
+======================================== */
+
+.accept-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 30px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+    background: #69DB6D;
+    transition: filter 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   ACCEPT FOR INTERVIEW BUTTON
+======================================== */
+
+.acceptinterview-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 30px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+    background: #B48EFF;
+    transition: filter 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   REJECT BUTTON
+======================================== */
+
+.reject-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 30px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+    background: #FF6D6D;
+    transition: filter 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   EXPAND DETAILS BUTTON
+======================================== */
+
+.expand-details-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+    background: #519bec;
+    transition: filter 0.2s ease;
+}
+
+
+/* ========================================
+   BUTTON HOVER
+======================================== */
+
+.accept-btn:hover,
+.acceptinterview-btn:hover,
+.reject-btn:hover,
+.expand-details-btn:hover {
+    filter: brightness(0.95);
+}
+
+
+/* ========================================
+   DISABLED BUTTONS
+======================================== */
+
+.accept-btn:disabled,
+.acceptinterview-btn:disabled,
+.reject-btn:disabled,
+.expand-details-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   ROLE DROPDOWN
+======================================== */
+
+.dropdown {
+    position: relative;
+}
+
+
+/* Dropdown menu */
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 170px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 10;
+}
+
+
+/* Open on hover, focus or keyboard interaction */
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+
+/* Opens upward inside interview action area */
+
+.action-btns .dropdown-content {
+    top: auto;
+    bottom: 100%;
+    min-width: 170px;
+}
+
+
+/* Dropdown heading */
+
+.dropdown-content h3 {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #0f4a89;
+    border-bottom: 1px solid #bcdcff;
+}
+
+
+/* Dropdown options */
+
+.dropdown-content button {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #bcdcff;
+    border-radius: 0;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: normal;
+    color: #0f4a89;
+    cursor: pointer;
+}
+
+.dropdown-content button:last-child {
+    border-bottom: none;
+}
+
+.dropdown-content button:hover {
+    background: #bcdcff;
+}
+
+
+/* ========================================
+   UNREAD DOT
+======================================== */
+
+.badge {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    width: 12px;
+    height: 12px;
+    background-color: orange;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   EMPTY STATES
+======================================== */
+
+.no-applications,
+.no-interviews {
+    text-align: center;
+    color: #ffffff;
+    padding: 20px 10px;
+    font-size: 15px;
+}
+
+
+/* ========================================
+   EDIT REGISTRATION FORM BUTTON
+======================================== */
+
+.edit-registration-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    background-color: #426fb1;
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+
+    transition: all 0.2s ease;
+}
+
+.edit-registration-btn::before {
+    content: "\e8b8";
+    font-family: 'Material Symbols Outlined';
+    font-size: 18px;
+}
+
+.edit-registration-btn:hover {
+    background-color: #263F63;
+    box-shadow: 0 3px 8px rgba(23, 42, 70, 0.15);
+}
+
+.edit-registration-btn:active {
+    background-color: #648bc2;
+}
+
+.edit-registration-btn:focus-visible {
+    outline: 3px solid rgba(66, 111, 177, 0.3);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .view-application-layout,
+    .interviewslist-layout {
+        padding: 16px;
+        border-radius: 28px;
+    }
+
+    .info-application,
+    .interview-section {
+        padding: 16px;
+        border-radius: 28px;
+    }
+
+    .membership-type {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .action-btns {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .interview-extra {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .interview-extra .action-btns {
+        justify-content: flex-start;
+    }
+
+    .accept-btn,
+    .acceptinterview-btn,
+    .reject-btn {
+        padding: 9px 22px;
+        font-size: 14px;
+    }
+
+    .select-position {
+        width: 170px;
+        min-width: 170px;
+    }
+
+    .expand-details-btn {
+        padding: 9px 18px;
+        font-size: 14px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .committee-admin-title {
+        font-size: 24px;
+    }
+
+    .club-name {
+        font-size: 19px;
+    }
+
+    .inline-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .search-input {
+        padding: 10px 14px;
+    }
+
+    .search-input input {
+        font-size: 15px;
+    }
+
+    .filter-btn {
+        font-size: 27px;
+    }
+
+    .interview-section {
+        grid-template-columns: 1fr;
+    }
+
+    .interviewee-details,
+    .interview-details,
+    .position-choices,
+    .expand-details-btn {
+        grid-column: 1;
+    }
+
+    .interview-details {
+        text-align: left;
+    }
+
+    .expand-details-btn {
+        justify-self: start;
+    }
+
+    .rank-table td {
+        padding-right: 10px;
+    }
+
+    .action-btns {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .action-btns > form {
+        flex-wrap: nowrap;
+    }
+
+    .select-position {
+        width: 155px;
+        min-width: 155px;
+    }
+
+    .dropdown-content {
+        left: 0;
+        right: auto;
+    }
+
+}

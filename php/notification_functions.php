@@ -15,19 +15,58 @@ function notificationEscape($value): string
 function getNotificationIcon($type): string
 {
     $notificationIcons = [
-        'EVENT'       => 'calendar_month',
-        'MEMBERSHIP'  => 'groups_2',
-        'INTERVIEW'   => 'frame_person_mic',
-        'APPLICATION' => 'document_scanner',
-        'FEEDBACK'    => 'feedback',
-        // NEW bawah ani 
-        'ACHIEVEMENT' => 'emoji_events',
-        'REQUEST'     => 'fact_check' 
+        'EVENT'        => 'calendar_month',
+        'MEMBERSHIP'   => 'groups_2',
+        'INTERVIEW'    => 'frame_person_mic',
+        'APPLICATION'  => 'document_scanner',
+        'FEEDBACK'     => 'feedback',
+        'SYSTEM'       => 'settings',
+        'ANNOUNCEMENT' => 'campaign',
+        'ACHIEVEMENT'  => 'emoji_events'
     ];
 
     $type = strtoupper(trim($type));
 
     return $notificationIcons[$type] ?? 'notifications';
+}
+
+// Create a notification for a user.
+function createNotification(
+    PDO $pdo,
+    $userId,
+    string $type,
+    string $title,
+    string $message,
+    ?string $linkUrl = null
+): void {
+    $stmt = $pdo->prepare(
+        'INSERT INTO notification (
+            user_id,
+            title,
+            message,
+            notif_date,
+            notif_type,
+            is_read,
+            link_url
+        )
+        VALUES (
+            :user_id,
+            :title,
+            :message,
+            CURRENT_TIMESTAMP,
+            :notif_type,
+            FALSE,
+            :link_url
+        )'
+    );
+
+    $stmt->execute([
+        'user_id'    => $userId,
+        'title'      => $title,
+        'message'    => $message,
+        'notif_type' => strtoupper(trim($type)),
+        'link_url'   => $linkUrl
+    ]);
 }
 
 // Retrieve notifications belonging to a user.
@@ -110,32 +149,6 @@ function formatNotificationDate($date): string
     return $difference < 60
         ? 'Now'
         : $notificationDate->format('d/m/Y');
-}
-
-//Added
-// Create a notification for one user.
-function createNotification(
-    PDO $pdo,
-    string $userId,
-    string $type,
-    string $title,
-    string $message,
-    ?string $linkUrl = null
-): void {
-    $stmt = $pdo->prepare(
-        'INSERT INTO notification
-            (user_id, title, message, notif_date, notif_type, is_read, link_url)
-         VALUES
-            (:user_id, :title, :message, NOW(), :type, FALSE, :link_url)'
-    );
-
-    $stmt->execute([
-        'user_id'  => $userId,
-        'title'    => $title,
-        'message'  => $message,
-        'type'     => strtoupper($type),
-        'link_url' => $linkUrl,
-    ]);
 }
 
 ?>

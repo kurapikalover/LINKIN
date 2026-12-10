@@ -12,6 +12,8 @@ if (session_status() === PHP_SESSION_NONE) {
    PAGE HEADER
 ========================= */
 
+
+
 function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
 {
     // Use the logged-in user's details from the session.
@@ -20,6 +22,9 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
 
     // Identify the current page for active-tab styling.
     $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
+
+    // Get the logged-in user's account type.
+    $userType = $_SESSION['user_type'] ?? '';
 
     // Get the number of unread notifications.
     global $pdo;
@@ -33,6 +38,7 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
         );
     }
 
+    // Identify current pages.
     $isHome = $currentPage === 'homepage.php';
 
     $isNotifications = in_array($currentPage, [
@@ -40,17 +46,15 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
         'notifications.php'
     ], true);
 
-
     $isClubs = $currentPage === 'club_page.php';
     $isEvents = $currentPage === 'event_page.php';
 
     $isCommitteeAdmin = $currentPage === 'com-admin.php';
-    // added for checking if its hep 
-    $isHepAdmin = in_array($currentPage, ['hep-admin.php', 'achievement_review.php'], true);
     $isSystemAdmin = $currentPage === 'system-admin.php';
-    
+    $isStudentAffairs = $currentPage === 'hep-admin.php';
 
     $isMyActivity = in_array($currentPage, [
+        'myactivity.php',
         'my_activity.php',
         'myActivity.php'
     ], true);
@@ -58,8 +62,12 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
     $isMyApplications = in_array($currentPage, [
         'my_applications.php',
         'my_application.php',
+        'myapplication.php',
         'myApplications.php'
     ], true);
+
+    // Student Affairs should not see student activity/application tabs.
+    $showStudentTabs = $userType !== 'Student Affairs';
     ?>
 
     <div class="page">
@@ -76,7 +84,7 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
                 <span class="material-symbols-outlined">home</span>
             </a>
 
-            
+
             <!-- Notifications -->
             <a
                 href="../pages/notification.php"
@@ -91,18 +99,9 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
                 <?php endif; ?>
             </a>
 
-            <!-- Student Affairs aka HEP admin -->
-            <?php if (($_SESSION['user_type'] ?? '') === 'Student Affairs'): ?>
-                <a href="../pages/hep-admin.php"
-                    class="tab-icon <?= $isHepAdmin ? 'active' : '' ?>"
-                    aria-label="HEP Admin"
-                    <?= $isHepAdmin ? 'aria-current="page"' : '' ?>>
-                    <span class="material-symbols-outlined">id_card</span>
-                </a>
-            <?php endif; ?>
 
-             <!-- System Admin -->
-            <?php if (($_SESSION['user_type'] ?? '') === 'System Admin'): ?>
+            <!-- System Admin -->
+            <?php if ($userType === 'System Admin'): ?>
 
                 <a
                     href="../pages/system-admin.php"
@@ -116,6 +115,25 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
                 </a>
 
             <?php endif; ?>
+
+
+            <!-- Student Affairs -->
+            <?php if ($userType === 'Student Affairs'): ?>
+
+                <a
+                    href="../pages/hep-admin.php"
+                    class="tab-icon <?= $isStudentAffairs ? 'active' : '' ?>"
+                    aria-label="Student Affairs"
+                    title="Student Affairs"
+                    <?= $isStudentAffairs ? 'aria-current="page"' : '' ?>
+                >
+                    <span class="material-symbols-outlined">
+                        account_balance
+                    </span>
+                </a>
+
+            <?php endif; ?>
+
 
             <!-- Committee Admin Dropdown -->
             <?php if (!empty($adminClubs)): ?>
@@ -161,7 +179,9 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
 
             <?php endif; ?>
 
+
             <span class="spacer"></span>
+
 
             <!-- Clubs -->
             <a
@@ -172,6 +192,7 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
                 Clubs
             </a>
 
+
             <!-- Events -->
             <a
                 href="../pages/event_page.php"
@@ -181,25 +202,32 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
                 Events
             </a>
 
-            <!-- My Activity -->
-            <a
-                href="../pages/myactivity.php"
-                class="tab <?= $isMyActivity ? 'active' : '' ?>"
-                <?= $isMyActivity ? 'aria-current="page"' : '' ?>
-            >
-                My Activity
-            </a>
 
-            <!-- My Applications -->
-            <a
-                href="#"
-                class="tab <?= $isMyApplications ? 'active' : '' ?>"
-                <?= $isMyApplications ? 'aria-current="page"' : '' ?>
-            >
-                My Applications
-            </a>
+            <!-- My Activity -->
+            <?php if ($showStudentTabs): ?>
+
+                <a
+                    href="../pages/myactivity.php"
+                    class="tab <?= $isMyActivity ? 'active' : '' ?>"
+                    <?= $isMyActivity ? 'aria-current="page"' : '' ?>
+                >
+                    My Activity
+                </a>
+
+
+                <!-- My Applications -->
+                <a
+                    href="../pages/myapplication.php"
+                    class="tab <?= $isMyApplications ? 'active' : '' ?>"
+                    <?= $isMyApplications ? 'aria-current="page"' : '' ?>
+                >
+                    My Applications
+                </a>
+
+            <?php endif; ?>
 
         </nav>
+
 
         <div class="sheet">
 
@@ -210,6 +238,7 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
                     ÜBuddy
                     <small>Let UBuddy be your buddy</small>
                 </div>
+
 
                 <!-- User information and profile dropdown -->
                 <div class="user">
@@ -234,6 +263,7 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
 
                     </div>
 
+
                     <div class="profile-dropdown" id="profileDropdown">
 
                         <button
@@ -248,6 +278,7 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
                                 account_circle
                             </span>
                         </button>
+
 
                         <!-- Dropdown menu -->
                         <div
@@ -283,6 +314,7 @@ function pageHeader($studentName = null, $studentId = null, $adminClubs = [])
 
     <?php
 }
+
 
 
 /* =========================

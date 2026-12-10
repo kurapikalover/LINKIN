@@ -172,6 +172,23 @@
     background: #eef2f7;
 }
 
+.event-main-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Clickable main image */
+.event-main-image img.lightbox-trigger {
+    cursor: zoom-in;
+    transition: opacity 0.2s ease;
+}
+
+.event-main-image img.lightbox-trigger:hover {
+    opacity: 0.9;
+}
+
 .event-image-placeholder {
     display: flex;
     flex-direction: column;
@@ -219,7 +236,7 @@
     gap: 20px;
 }
 
-/* White picture border */
+/* Gallery picture */
 .gallery-image {
     display: flex;
     align-items: center;
@@ -232,10 +249,98 @@
     border-radius: 8px;
     background: #f5f7fa;
     color: #94a3b8;
+    overflow: hidden;
+}
+
+/* Gallery images */
+.gallery-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Clickable gallery buttons */
+button.gallery-image.lightbox-trigger {
+    width: 100%;
+    font-family: "Poppins", sans-serif;
+    cursor: zoom-in;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button.gallery-image.lightbox-trigger:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
 }
 
 .gallery-image .material-symbols-outlined {
     font-size: 40px;
+}
+
+/* Keyboard focus */
+.lightbox-trigger:focus-visible {
+    outline: 3px solid #648bc2;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   IMAGE LIGHTBOX
+======================================== */
+
+.image-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 25px;
+    box-sizing: border-box;
+    background: rgba(10, 20, 35, 0.92);
+}
+
+.image-lightbox.is-open {
+    display: flex;
+}
+
+.image-lightbox > img {
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Close button */
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lightbox-close:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
 }
 
 /* ========================================
@@ -388,14 +493,14 @@
     margin-bottom: 18px;
 }
 
-.event-form-group label {
+.event-form-group > label {
     color: #172A46;
     font-family: "Poppins", sans-serif;
     font-size: 14px;
     font-weight: 600;
 }
 
-.event-form-group input,
+.event-form-group input:not([type="checkbox"]),
 .event-form-group textarea {
     width: 100%;
     padding: 11px 13px;
@@ -423,6 +528,115 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
+}
+
+/* ========================================
+   IMAGE UPLOADS
+======================================== */
+
+/* File input */
+.event-form-group input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #C7D4E5;
+    border-radius: 8px;
+    background: #F8FAFD;
+    color: #172A46;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.event-form-group input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #EAF0F8;
+    color: #315f9e;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.event-form-group input[type="file"]::file-selector-button:hover {
+    background: #DCE7F5;
+}
+
+/* Upload instructions */
+.event-form-group small {
+    color: #858D99;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Current main image preview */
+.current-image {
+    margin: 5px 0 12px;
+}
+
+.current-image img {
+    display: block;
+    max-width: 200px;
+    max-height: 150px;
+    width: 100%;
+    object-fit: cover;
+    border: 1px solid #D8E3F2;
+    border-radius: 8px;
+}
+
+/* Existing gallery image previews */
+.current-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.current-gallery .gallery-image {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-width: 0;
+    height: auto;
+    padding: 10px;
+    border: 1px solid #C7D4E5;
+    border-radius: 8px;
+    background: #F8FAFD;
+    overflow: visible;
+}
+
+.current-gallery .gallery-image img {
+    display: block;
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Remove image checkbox */
+.current-gallery .gallery-image label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+    color: #172A46;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.current-gallery .gallery-image input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    accent-color: #426fb1;
+    cursor: pointer;
 }
 
 /* ========================================
@@ -524,6 +738,7 @@
 ======================================== */
 
 @media (max-width: 900px) {
+
     .event-layout {
         grid-template-columns: minmax(0, 1fr) 250px;
         gap: 20px;
@@ -555,6 +770,7 @@
 ======================================== */
 
 @media (max-width: 600px) {
+
     .event-layout {
         display: flex;
         flex-direction: column;
@@ -616,6 +832,23 @@
         height: 160px;
     }
 
+    /* Lightbox */
+    .image-lightbox {
+        padding: 45px 12px;
+    }
+
+    .image-lightbox > img {
+        max-width: 100%;
+        max-height: 80vh;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+
     .event-not-found {
         margin: 25px 10px;
         padding: 25px 15px;
@@ -628,6 +861,7 @@
 
     .event-modal-content {
         padding: 20px;
+        max-height: 92vh;
     }
 
     .event-modal-header h2 {
@@ -646,5 +880,14 @@
     .event-cancel-btn,
     .event-save-btn {
         width: 100%;
+    }
+
+    /* Image previews */
+    .current-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .current-gallery .gallery-image img {
+        height: 160px;
     }
 }

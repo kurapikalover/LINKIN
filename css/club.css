@@ -5,7 +5,7 @@
 
 .club-layout {
     display: grid;
-    grid-template-columns: 1fr 300px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     column-gap: 30px;
 }
 
@@ -40,26 +40,19 @@
     gap: 20px;
 }
 
-
-/* Edit Club Details button */
-
 .edit-club-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-
     padding: 10px 16px;
     border: none;
     border-radius: 9px;
-
     background: var(--navy);
     color: white;
-
     font-family: "Poppins", sans-serif;
     font-size: 13px;
     font-weight: 500;
-
     cursor: pointer;
     white-space: nowrap;
     transition: 0.2s ease;
@@ -117,7 +110,6 @@
 .info-section ul {
     margin: 0;
     padding-left: 20px;
-
     color: #555;
     font-size: 14px;
     line-height: 1.8;
@@ -138,16 +130,13 @@
     display: inline-flex;
     align-items: center;
     gap: 12px;
-
     padding: 10px 15px;
     border: 1px solid #d9e1ec;
     border-radius: 10px;
-
     background: #fff;
     color: var(--navy);
     font-family: "Poppins", sans-serif;
     text-decoration: none;
-
     transition: background 0.2s ease,
                 color 0.2s ease,
                 border-color 0.2s ease;
@@ -191,56 +180,63 @@
 
 .club-sidebar {
     grid-column: 2;
-
     display: flex;
     flex-direction: column;
     gap: 15px;
+    min-width: 0;
 }
-
 
 /* Club image */
 
 .club-image {
+    width: 100%;
     height: 400px;
-
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-
+    overflow: hidden;
     border-radius: 16px;
-
     background: linear-gradient(
         #bfe3ff 55%,
         #a6c968 56%,
         #7a9c14
     );
-
     font-size: 14px;
+    box-sizing: border-box;
+}
+
+.club-image-sidebar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
 }
 
 
 /* Join button */
 
 .join-button {
+    display: block;
     width: 100%;
     padding: 12px;
-
     border: none;
     border-radius: 10px;
-
     background: var(--orange);
     color: var(--white);
-
     font-family: "Poppins", sans-serif;
     font-size: 14px;
     font-weight: 600;
-
+    text-align: center;
+    text-decoration: none;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 .join-button:hover {
     background: #c94f00;
+    color: var(--white);
     transform: translateY(-2px);
 }
 
@@ -308,19 +304,17 @@
 
 .edit-modal-overlay {
     display: none;
-
     position: fixed;
     inset: 0;
     z-index: 9999;
-
     align-items: center;
     justify-content: center;
-
     padding: 20px;
     background: rgba(15, 29, 49, 0.6);
 }
 
-.edit-modal-overlay.active {
+.edit-modal-overlay.active,
+.edit-modal-overlay.modal-visible {
     display: flex;
 }
 
@@ -328,15 +322,13 @@
     width: 100%;
     max-width: 680px;
     max-height: 90vh;
-
     display: flex;
     flex-direction: column;
-
     overflow: hidden;
     border-radius: 16px;
     background: white;
-
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
 }
 
 
@@ -346,9 +338,10 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-
+    gap: 15px;
     padding: 22px 25px;
     border-bottom: 1px solid #e5eaf1;
+    flex-shrink: 0;
 }
 
 .edit-modal-header h2 {
@@ -364,15 +357,13 @@
 }
 
 .close-modal-button {
+    flex-shrink: 0;
     width: 34px;
     height: 34px;
-
     border: none;
     border-radius: 50%;
-
     background: #f1f4f8;
     color: var(--navy);
-
     font-size: 25px;
     cursor: pointer;
 }
@@ -388,11 +379,18 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
+    overflow: hidden;
 }
 
 .edit-modal-body {
     padding: 22px 25px;
     overflow-y: auto;
+    min-height: 0;
+}
+
+.edit-modal-body,
+.edit-modal-body * {
+    box-sizing: border-box;
 }
 
 .form-group {
@@ -402,7 +400,6 @@
 .form-group > label {
     display: block;
     margin-bottom: 7px;
-
     color: var(--navy);
     font-size: 13px;
     font-weight: 600;
@@ -412,14 +409,12 @@
 .form-group select,
 .form-group textarea {
     width: 100%;
+    min-width: 0;
     padding: 11px 12px;
-
     border: 1px solid #d5deea;
     border-radius: 8px;
-
     background: #fff;
     color: #333;
-
     font-family: "Poppins", sans-serif;
     font-size: 13px;
     outline: none;
@@ -445,13 +440,141 @@
     font-size: 11px;
 }
 
+.readonly-field {
+    background: #EAF0F8 !important;
+    color: #858D99 !important;
+    cursor: not-allowed;
+}
+
 
 /* Membership fee */
 
-.fee-input-group {
+.fee-fields {
     display: grid;
-    grid-template-columns: 1fr 100px;
+    grid-template-columns: 2fr 1fr;
     gap: 10px;
+    min-width: 0;
+}
+
+.fee-fields input {
+    min-width: 0;
+}
+
+
+/* ======================================
+   CLUB IMAGE IN EDIT MODAL
+====================================== */
+
+#editClubModal .club-modal-image-field {
+    width: 100%;
+    min-width: 0;
+}
+
+#editClubModal .club-modal-image-preview {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    height: 210px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #C7D4E5;
+    border-radius: 10px;
+    background: #F8FAFD;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+#editClubModal .club-modal-image-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#editClubModal .club-modal-image-placeholder {
+    width: 100%;
+    max-width: 360px;
+    height: 210px;
+    box-sizing: border-box;
+    border: 1px dashed #AABBD1;
+    border-radius: 10px;
+    background: #F8FAFD;
+    color: #858D99;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#editClubModal .club-modal-image-placeholder i {
+    font-size: 30px;
+}
+
+#editClubModal .club-modal-image-field input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 10px;
+    color: #172A46;
+    font-size: 13px;
+}
+
+#editClubModal .club-image-upload-help {
+    display: block;
+    margin-top: 7px;
+}
+
+
+/* ======================================
+   CLUB IMAGE LIGHTBOX
+====================================== */
+
+.club-modal-image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.88);
+}
+
+.club-modal-image-lightbox[hidden] {
+    display: none !important;
+}
+
+.club-modal-image-lightbox img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.club-modal-image-lightbox button {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-size: 32px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.club-modal-image-lightbox button:hover {
+    background: rgba(255, 255, 255, 0.3);
 }
 
 
@@ -463,6 +586,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     margin-bottom: 10px;
 }
 
@@ -473,18 +597,15 @@
 }
 
 .add-social-button {
+    flex-shrink: 0;
     padding: 7px 12px;
-
     border: 1px solid #c7d4e5;
     border-radius: 7px;
-
     background: #eaf0f8;
     color: var(--navy);
-
     font-family: "Poppins", sans-serif;
     font-size: 11px;
     font-weight: 600;
-
     cursor: pointer;
 }
 
@@ -492,43 +613,80 @@
     background: #dce7f5;
 }
 
-.social-edit-row {
+
+/* Social link rows */
+
+#editClubModal .social-edit-row {
     display: grid;
-    grid-template-columns: 120px 1fr 1.5fr 34px;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.social-edit-row input,
-.social-edit-row select {
-    min-width: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: end;
     width: 100%;
-    padding: 9px 8px;
-
-    border: 1px solid #d5deea;
-    border-radius: 7px;
-
-    font-family: "Poppins", sans-serif;
-    font-size: 11px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px;
+    margin-bottom: 14px;
+    border: 1px solid #DCE5F1;
+    border-radius: 10px;
+    background: #F8FAFD;
 }
 
-.remove-social-button {
-    width: 32px;
-    height: 32px;
+#editClubModal .social-edit-row .form-group {
+    min-width: 0;
+    margin-bottom: 0;
+}
 
+#editClubModal .social-edit-row input,
+#editClubModal .social-edit-row select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#editClubModal .remove-social-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 13px;
+    margin: 0;
     border: none;
     border-radius: 7px;
-
-    background: #fff0f0;
-    color: #c43d3d;
-
-    font-size: 20px;
+    background: #FCECEC;
+    color: #B42318;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
     cursor: pointer;
 }
 
-.remove-social-button:hover {
-    background: #ffdddd;
+#editClubModal .remove-social-button:hover {
+    background: #F8DADA;
+}
+
+
+/* ======================================
+   MODAL MESSAGES
+====================================== */
+
+.club-modal-error {
+    background: #FCECEC;
+    color: #B42318;
+    border: 1px solid #F3C6C6;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.club-modal-success {
+    background: #E8F5EC;
+    color: #267442;
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
 }
 
 
@@ -540,23 +698,20 @@
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-
     padding: 16px 25px;
     border-top: 1px solid #e5eaf1;
     background: white;
+    flex-shrink: 0;
 }
 
 .cancel-edit-button,
 .save-edit-button {
     padding: 10px 18px;
-
     border: none;
     border-radius: 8px;
-
     font-family: "Poppins", sans-serif;
     font-size: 12px;
     font-weight: 600;
-
     cursor: pointer;
     transition: 0.2s ease;
 }
@@ -579,9 +734,23 @@
     background: #263f63;
 }
 
+.save-edit-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
 
 /* ======================================
-   MOBILE RESPONSIVENESS
+   HIDDEN ELEMENTS
+====================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ======================================
+   TABLET AND MOBILE RESPONSIVENESS
 ====================================== */
 
 @media (max-width: 700px) {
@@ -609,30 +778,23 @@
         padding-right: 17px;
     }
 
-    .social-edit-row {
-        grid-template-columns: 1fr 1fr 34px;
+    #editClubModal .social-edit-row {
+        grid-template-columns: 1fr 1fr;
     }
 
-    .social-edit-row select {
+    #editClubModal .social-edit-row .form-group:first-child {
         grid-column: 1 / -1;
     }
 
-    .social-edit-row input:nth-of-type(1) {
-        grid-column: 1;
-    }
-
-    .social-edit-row input:nth-of-type(2) {
-        grid-column: 2;
-    }
-
-    .remove-social-button {
-        grid-column: 3;
-        grid-row: 2;
+    #editClubModal .social-edit-row .remove-social-button {
+        grid-column: 1 / -1;
     }
 }
 
 
-/* Original mobile club layout */
+/* ======================================
+   MOBILE CLUB LAYOUT
+====================================== */
 
 @media (max-width: 600px) {
 
@@ -665,4 +827,59 @@
         order: 4;
     }
 
+    .edit-modal-overlay {
+        padding: 10px;
+    }
+
+    .edit-modal {
+        max-height: 95vh;
+    }
+
+    .edit-modal-header,
+    .edit-modal-body {
+        padding: 18px;
+    }
+
+    .edit-modal-footer {
+        padding: 15px 18px 18px;
+    }
+
+    .edit-modal-footer button {
+        flex: 1;
+    }
+
+    #editClubModal .club-modal-image-preview,
+    #editClubModal .club-modal-image-placeholder {
+        max-width: 100%;
+    }
+
+    .fee-fields {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #editClubModal .social-edit-row {
+        grid-template-columns: 1fr;
+    }
+
+    #editClubModal .social-edit-row .form-group,
+    #editClubModal .social-edit-row .form-group:first-child,
+    #editClubModal .social-edit-row .remove-social-button {
+        grid-column: 1;
+    }
+
+    .club-modal-image-lightbox {
+        padding: 20px;
+    }
+
+    .club-modal-image-lightbox button {
+        top: 12px;
+        right: 12px;
+    }
+
+}
+
+/* Hide repeated labels in additional social media rows */
+#editClubModal .social-edit-row:not(:first-child) .form-group > label {
+    display: none;
 }

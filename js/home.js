@@ -1,11 +1,12 @@
 
- // ===== HOMEPAGE CLUBS AND EVENTS =====
+// ===== HOMEPAGE CLUBS AND EVENTS =====
 
 const clubs = window.homeClubs || [];
 const events = window.homeEvents || [];
 
 const clubsRow = document.getElementById("clubsRow");
 const eventsRow = document.getElementById("eventsRow");
+
 
 // Escape HTML to safely display database values
 function escapeHTML(value) {
@@ -17,6 +18,7 @@ function escapeHTML(value) {
     "'": "&#39;"
   })[character]);
 }
+
 
 // Get CSS class for each club category
 function getClubCategoryClass(categoryName) {
@@ -32,6 +34,7 @@ function getClubCategoryClass(categoryName) {
   return "";
 }
 
+
 // Get CSS class for each event status
 function getEventStatusClass(status) {
   const value = String(status || "").toLowerCase();
@@ -44,6 +47,7 @@ function getEventStatusClass(status) {
   return "status-default";
 }
 
+
 // Create a club card
 function renderClubCard(club) {
   const rawClubName = club.club_name || "Unnamed Club";
@@ -53,6 +57,33 @@ function renderClubCard(club) {
   const categoryName = escapeHTML(rawCategoryName);
   const categoryClass = getClubCategoryClass(rawCategoryName);
   const clubId = encodeURIComponent(club.club_id ?? "");
+
+  // Get the club image path from the database
+  const rawImagePath = String(club.image_url || "").trim();
+
+  // Convert the stored path into a path that works from the pages folder
+  const imagePath = rawImagePath
+    ? (
+        /^https?:\/\//i.test(rawImagePath)
+          ? rawImagePath
+          : `../${rawImagePath.replace(/^\/+/, "")}`
+      )
+    : "";
+
+  // Display the club image or placeholder
+  const imageHTML = imagePath
+    ? `
+      <img
+        src="${escapeHTML(imagePath)}"
+        alt="${clubName}"
+        onerror="this.replaceWith(Object.assign(document.createElement('div'), {className: 'club-image-placeholder', textContent: 'Club Image'}))"
+      >
+    `
+    : `
+      <div class="club-image-placeholder">
+        Club Image
+      </div>
+    `;
 
   return `
     <a
@@ -64,7 +95,7 @@ function renderClubCard(club) {
       )}"
     >
       <div class="club-card-image">
-        <div class="club-image-placeholder">Club Image</div>
+        ${imageHTML}
       </div>
 
       <div class="club-card-content">
@@ -78,8 +109,8 @@ function renderClubCard(club) {
   `;
 }
 
-// Create an event card
 
+// Create an event card
 function renderEventCard(event) {
   const rawEventName = event.event_name || "Unnamed Event";
   const rawClubName = event.club_name || "Unknown club";
@@ -94,10 +125,20 @@ function renderEventCard(event) {
 
   const eventId = encodeURIComponent(event.event_id ?? "");
 
-  const imageHTML = event.event_image
+  // Prepare event image path
+  const imagePath = event.event_image
+    ? String(event.event_image).replace(/^\/+/, "")
+    : "";
+
+  // Display event image or placeholder
+  const imageHTML = imagePath
     ? `
       <img
-        src="${escapeHTML(event.event_image)}"
+        src="${escapeHTML(
+          /^https?:\/\//i.test(imagePath)
+            ? imagePath
+            : `../${imagePath}`
+        )}"
         alt="${eventName}"
         onerror="this.remove()"
       >
@@ -154,6 +195,6 @@ function renderCards() {
   }
 }
 
+
 // Run the rendering function
 renderCards();
-

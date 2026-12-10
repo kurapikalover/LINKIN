@@ -1,175 +1,232 @@
-/* change the background of Home's tab to navy */
-.tab-icon {
-  width: 40px;
-  height: 36px;
 
-  display: grid;
-  place-items: center;
+/* ======================================
+   NAVIGATION TABS
+====================================== */
 
-  background: var(--navy);
-
-  border-radius: 12px 12px 0 0;
-
-  text-decoration: none;
-  color: var(--white);
-}
-
-/* change my application tab's background to white  */
-a.tab[href="myapplication.html"] {
-    background: var(--white);
-    color: var(--navy);
-
+/* Default inactive tab */
+.tab {
+    background: var(--navy);
+    color: var(--white);
     font-size: 12px;
     font-weight: 600;
-
     padding: 9px 18px;
-
     border-radius: 16px 16px 0 0;
-
     text-decoration: none;
 }
 
-.back-button {
-  display: inline-block;
-  margin-bottom: 20px;
-
-  color: var(--navy);
-  text-decoration: none;
-
-  font-size: 14px;
-  font-weight: 500;
+/* My Applications tab - active */
+.tab[href*="my_applications"].active {
+    background: var(--white);
+    color: var(--navy);
 }
 
-.back-button:hover {
-  color: var(--orange);
+/* Home tab - active */
+.tab-icon.active {
+    background: var(--white);
+    color: var(--navy);
 }
 
-/* Page title */
+
+/* ======================================
+   BACK LINK
+====================================== */
+
+.page-content > .back-link {
+    align-self: flex-start;
+    margin-bottom: 10px;
+}
+
+
+/* ======================================
+   PAGE TITLE
+====================================== */
 
 .myapplication-title {
-  margin: 0 0 20px;
-
-  text-align: center;
-
-  font-size: 50px;
-  font-weight: 700;
+    margin: 0 0 20px;
+    text-align: center;
+    font-size: 50px;
+    font-weight: 700;
 }
 
 
-/* My Application layout */
+/* ======================================
+   MY APPLICATION LAYOUT
+====================================== */
+
 .myapplication-layout {
-  width: 900 px;
-  height: px;
-  background-color:#bcdcff;
-  padding: clamp(10px, 2vw, 20px);
-   margin: clamp(5px, 1vw, 15px);
-  box-sizing: border-box;
-  border-radius: 40px;
-  corner-shape: squircle; /* Smooths out the curvature like an iOS app icon */
+    width: 100%;
+    max-width: 900px;
+
+    background-color: #bcdcff;
+
+    padding: clamp(10px, 2vw, 20px);
+    margin: clamp(5px, 1vw, 15px) auto;
+
+    box-sizing: border-box;
+
+    border-radius: 40px;
+    corner-shape: squircle;
 }
-/* scroll-bar */
-.application-list{
-  max-height: 350px; 
-  overflow-y: auto; /*scrollbar appears only when content overflow */
-  scrollbar-color: #ffffff transparent;
+
+
+/* ======================================
+   APPLICATION LIST
+====================================== */
+
+.application-list {
+    max-height: 350px;
+    overflow-y: auto;
+
+    scrollbar-color: #ffffff transparent;
 }
+
+
+/* ======================================
+   INDIVIDUAL APPLICATION
+====================================== */
 
 .info-section {
-  display: flex; 
-  flex-direction: column; /* Forces content to stack vertically */
-  align-items: stretch; /*informations fill the width */
-  gap: 10px;
-  background-color: #fff;
-  padding: clamp(10px, 1.5vw, 15px);
-  margin: clamp(5px, 1vw, 15px); 
-  box-sizing: border-box;
-  border-radius: 40px;
-  corner-shape: squircle;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 10px;
+
+    background-color: #fff;
+
+    padding: clamp(10px, 1.5vw, 15px);
+    margin: clamp(5px, 1vw, 15px);
+
+    box-sizing: border-box;
+
+    border-radius: 40px;
+    corner-shape: squircle;
 }
 
-/* This targets the wrapper holding your row text */
+
+/* ======================================
+   APPLICATION ROW
+====================================== */
+
 .inline-row {
-  display: flex;
-  justify-content: space-between;    /* club name on the left, status on the right */
-  align-items:flex-start;  
-  gap: 4px 12px;
-  width: 100%;            /* Allows it to use the full width if needed */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 4px 12px;
+
+    width: 100%;
 }
 
-/* name + date on one line, wraps if the name is long */
+
+/* ======================================
+   CLUB NAME AND APPLICATION DATE
+====================================== */
+
 .app-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+
+    column-gap: 10px;
 }
 
 .inline-row h2 {
-  font-size: 29px; 
-  margin: 0;
-  white-space: normal;
+    font-size: 29px;
+    margin: 0;
+    white-space: normal;
 }
 
 .inline-row .apply-date {
-  font-weight: bold;
-  font-size: 19px;
-  color: #b4b4b4; 
+    font-weight: bold;
+    font-size: 19px;
+    color: #b4b4b4;
 }
+
 .apply-date::before {
-  content: "•";
+    content: "•";
+    margin-right: 5px;
 }
 
-/* type and position directly under the title */
-/* .app-main p {
-  margin: 4px 0 0;
-} */
- /* or */
+
+/* ======================================
+   APPLICATION DETAILS
+====================================== */
+
 .app-main {
-  align-self: flex-start;      /* overrides any centering */
-  margin: 0;
-  padding: 0;
-  text-align: left;
+    align-self: flex-start;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: left;
 }
+
 .app-main p {
-  margin: 0;
-  margin-top: 6px;          /* space between line 1 and the paragraph */
-  font-weight: bold;
-  color: #555;
-  font-size: 16px;
-}
+    margin: 6px 0 0;
 
-.inline-row .accepted{
-  color: #858a4f;
-  font-weight: bold;
-  font-size: 20px;
-  margin-right: 10px;       /* keeps it inside the white box */
-}
-.inline-row .rejected{
-  color: #ab2303;
-  font-weight: bold;
-  font-size: 20px;
-  margin-right: 10px;       /* keeps it inside the white box */
-}
-.inline-row .pending{
-  color: #ff8d17;
-  font-weight: bold;
-  font-size: 20px;
-  margin-right: 10px;       /* keeps it inside the white box */
-}
+    font-weight: bold;
+    color: #555;
 
-/* trying kalau dapat mcm notification tpi mcm failed but i keep it jic u want to change like below cz more efficient than above but u can delete below if want*/
-/* per-type colors */
-.status .accepted  { --type-color: #858a4f; }
-.status .rejected { --type-color: #ab2303; }
-.status .pending { --type-color: #ff8d17;}
-
-.inline-row {
-  color: var(--type-color);
-  font-weight: bold;
-  font-size: 20px;
-  margin-right: 10px;  /* keeps it inside the white box */
+    font-size: 16px;
 }
 
 
+/* ======================================
+   APPLICATION STATUS
+====================================== */
+
+.status {
+    font-weight: bold;
+    font-size: 20px;
+
+    margin-right: 10px;
+
+    white-space: nowrap;
+}
+
+.status.accepted {
+    color: #858a4f;
+}
+
+.status.rejected {
+    color: #ab2303;
+}
+
+.status.pending {
+    color: #ff8d17;
+}
 
 
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 600px) {
+
+    .myapplication-title {
+        font-size: 32px;
+    }
+
+    .inline-row {
+        gap: 10px;
+    }
+
+    .inline-row h2 {
+        font-size: 21px;
+    }
+
+    .inline-row .apply-date {
+        font-size: 14px;
+    }
+
+    .app-main p {
+        font-size: 14px;
+    }
+
+    .status {
+        font-size: 15px;
+        margin-right: 0;
+    }
+
+}

@@ -1,0 +1,370 @@
+
+/* ========================================
+   REGISTRATION SETTINGS PAGE
+======================================== */
+
+.registration-settings-page {
+    width: 100%;
+}
+
+.registration-settings-page .committee-admin-title {
+    margin-bottom: 8px;
+}
+
+.registration-settings-page .club-name {
+    margin-bottom: 24px;
+}
+
+
+/* ========================================
+   SETTINGS FORM
+======================================== */
+
+.registration-settings-form {
+    width: 100%;
+}
+
+.registration-setting-section {
+    background: #ffffff;
+    padding: 24px;
+    margin: 18px 0;
+    border-radius: 28px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 12px rgba(23, 42, 70, 0.07);
+}
+
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.setting-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.setting-heading h2,
+.registration-setting-section > h2 {
+    margin: 0 0 6px;
+    color: #0f4a89;
+    font-size: 20px;
+}
+
+.setting-heading p,
+.registration-setting-section > p {
+    margin: 0;
+    color: #6F6E6E;
+    font-size: 14px;
+}
+
+.setting-description {
+    margin-top: 12px !important;
+    color: #858585 !important;
+    font-size: 12px !important;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   TOGGLE SWITCH
+======================================== */
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #c9cdd3;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 4px;
+    top: 4px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: #519bec;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(24px);
+}
+
+.toggle-switch input:focus-visible + .toggle-slider {
+    outline: 3px solid rgba(81, 155, 236, 0.3);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   POSITION SETTINGS
+======================================== */
+
+.position-settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.position-setting-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    border: 1px solid #e1eaf5;
+    border-radius: 18px;
+    background: #fbfdff;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.position-setting-card:hover {
+    border-color: #c5d9f1;
+    box-shadow: 0 2px 8px rgba(23, 42, 70, 0.04);
+}
+
+
+/* ========================================
+   POSITION NAME AND AVAILABILITY
+======================================== */
+
+.position-setting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+}
+
+.position-setting-header h3 {
+    margin: 0;
+    color: #0f4a89;
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   INTERVIEW REQUIREMENT
+======================================== */
+
+.position-interview-setting {
+    display: flex;
+    align-items: center;
+    min-width: 230px;
+}
+
+.position-interview-setting label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #525d6b;
+    font-size: 13px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.position-interview-setting input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: #519bec;
+    cursor: pointer;
+}
+
+.position-interview-setting input:disabled {
+    cursor: not-allowed;
+}
+
+.position-interview-setting label:has(input:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   NO POSITIONS MESSAGE
+======================================== */
+
+.no-positions-message {
+    padding: 18px;
+    margin-top: 18px;
+    background: #f4f8fd;
+    border-radius: 14px;
+    color: #6F6E6E;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   SAVE AND CANCEL BUTTONS
+======================================== */
+
+.registration-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.save-registration-btn,
+.cancel-registration-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 25px;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.cancel-registration-btn {
+    color: #172A46;
+    background: #e9eef5;
+}
+
+.cancel-registration-btn:hover {
+    background: #dce5f0;
+}
+
+.save-registration-btn {
+    color: #ffffff;
+    background: #426fb1;
+}
+
+.save-registration-btn:hover {
+    background: #263F63;
+    box-shadow: 0 3px 8px rgba(23, 42, 70, 0.15);
+}
+
+.save-registration-btn:active {
+    background: #648bc2;
+}
+
+.save-registration-btn:focus-visible,
+.cancel-registration-btn:focus-visible {
+    outline: 3px solid rgba(66, 111, 177, 0.3);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   SUCCESS AND ERROR MESSAGES
+======================================== */
+
+.registration-settings-page .application-message {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 15px 0 20px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.registration-settings-page .application-message.success-message {
+    color: #23643b;
+    background: #e8f5ec;
+    border: 1px solid #b8dfc3;
+}
+
+.registration-settings-page .application-message.error-message {
+    color: #9b3030;
+    background: #fcecec;
+    border: 1px solid #edc1c1;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .registration-setting-section {
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .position-setting-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .position-setting-header {
+        width: 100%;
+    }
+
+    .position-interview-setting {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .setting-heading h2,
+    .registration-setting-section > h2 {
+        font-size: 18px;
+    }
+
+    .setting-heading p,
+    .registration-setting-section > p {
+        font-size: 13px;
+    }
+
+    .registration-settings-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .save-registration-btn,
+    .cancel-registration-btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+}

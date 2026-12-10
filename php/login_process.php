@@ -2,10 +2,6 @@
 <?php
 session_start();
 
-// added this after making signup and signup process
-$success = $_SESSION['signup_success'] ?? '';
-unset($_SESSION['signup_success']);
-
 // Get any login error from the previous request
 $error = $_SESSION['login_error'] ?? '';
 unset($_SESSION['login_error']);
@@ -41,12 +37,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $destination = 'system-admin.php';
 
-            //emuni added  thisfor HEP admin 
             } elseif ($user['user_type'] === 'Student Affairs') {
 
-                $destination = 'hep-admin.php';    
+                // Student Affairs account
+                $destination = 'hep-admin.php';
 
-            }elseif ($user['user_type'] === 'Student') {
+            } elseif ($user['user_type'] === 'Student') {
 
                 // Check whether the student is a committee admin
                 $adminSql = "

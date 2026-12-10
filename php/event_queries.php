@@ -1,6 +1,8 @@
 
 <?php
 
+
+
 function getAllEvents(PDO $pdo): array
 {
     $sql = "
@@ -11,21 +13,33 @@ function getAllEvents(PDO $pdo): array
             e.start_date,
             e.end_date,
             e.location,
-            e.event_status,
+
+            CASE
+                WHEN e.event_status = 'cancelled' THEN 'cancelled'
+                WHEN CURRENT_DATE < e.start_date THEN 'upcoming'
+                WHEN CURRENT_DATE BETWEEN e.start_date AND e.end_date THEN 'ongoing'
+                WHEN CURRENT_DATE > e.end_date THEN 'completed'
+            END AS event_status,
+
             c.club_name,
             ei.image_url AS event_image
+
         FROM public.event AS e
+
         LEFT JOIN public.club AS c
             ON e.club_id = c.club_id
+
         LEFT JOIN LATERAL (
             SELECT image_url
             FROM public.event_image
             WHERE event_id = e.event_id
-            ORDER BY event_image_id ASC
+            ORDER BY is_primary DESC, event_image_id ASC
             LIMIT 1
         ) AS ei ON TRUE
+
         WHERE e.archived_at IS NULL
           AND e.event_status <> 'archived'
+
         ORDER BY e.start_date ASC;
     ";
 
@@ -33,6 +47,8 @@ function getAllEvents(PDO $pdo): array
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+
 
 
 function getLatestNews(PDO $pdo): array

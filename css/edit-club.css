@@ -1,4 +1,8 @@
 
+/* =========================
+   EDIT CLUB PAGE
+========================= */
+
 .edit-club-page {
     max-width: 850px;
     margin: 0 auto;
@@ -16,6 +20,11 @@
     margin-bottom: 25px;
 }
 
+
+/* =========================
+   EDIT SECTIONS
+========================= */
+
 .edit-section {
     background: #FFFFFF;
     border: 1px solid #DCE5F1;
@@ -29,6 +38,11 @@
     font-size: 19px;
     margin: 0 0 20px;
 }
+
+
+/* =========================
+   FORM GROUPS
+========================= */
 
 .form-group {
     display: flex;
@@ -54,11 +68,12 @@
     padding: 12px 14px;
     border: 1px solid #C7D4E5;
     border-radius: 8px;
-    background: #F8FAFD;
+    background-color: #F8FAFD;
     color: #172A46;
     font-family: inherit;
     font-size: 14px;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-group input:focus,
@@ -68,8 +83,18 @@
     box-shadow: 0 0 0 3px rgba(66, 111, 177, 0.12);
 }
 
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group select option {
+    color: #172A46;
+    background: #FFFFFF;
+}
+
 .form-group textarea {
     resize: vertical;
+    min-height: 100px;
 }
 
 .form-group small {
@@ -77,11 +102,176 @@
     font-size: 12px;
 }
 
+
+/* =========================
+   CLUB IMAGE
+========================= */
+
+.club-image-form-group {
+    margin-bottom: 25px;
+}
+
+.club-image-description {
+    color: #858D99;
+    font-size: 13px;
+    margin-top: -3px;
+}
+
+.club-image-preview-container {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.club-image-preview {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: 240px;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #EEF2F7;
+    cursor: pointer;
+}
+
+.club-image-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.club-image-zoom {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: rgba(23, 42, 70, 0.55);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.club-image-zoom .material-symbols-outlined {
+    font-size: 30px;
+}
+
+.club-image-preview:hover .club-image-zoom {
+    opacity: 1;
+}
+
+.club-image-preview:focus-visible {
+    outline: 3px solid #426FB1;
+    outline-offset: 3px;
+}
+
+.club-image-placeholder {
+    width: 100%;
+    max-width: 420px;
+    height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #F4F7FC;
+    border: 2px dashed #C7D4E5;
+    border-radius: 12px;
+    color: #858D99;
+}
+
+.club-image-placeholder .material-symbols-outlined {
+    font-size: 45px;
+    color: #8EACD6;
+}
+
+.club-image-placeholder p {
+    font-size: 13px;
+}
+
+.club-image-form-group input[type="file"] {
+    max-width: 420px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   CLUB IMAGE LIGHTBOX
+========================= */
+
+.club-image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    background: rgba(0, 0, 0, 0.88);
+}
+
+.club-image-lightbox[hidden] {
+    display: none !important;
+}
+
+.club-image-lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.club-image-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-size: 32px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s ease;
+}
+
+.club-image-lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.club-image-lightbox-close:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   MEMBERSHIP FEE
+========================= */
+
 .fee-fields {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 15px;
 }
+
+
+/* =========================
+   SOCIAL MEDIA
+========================= */
 
 .section-heading {
     display: flex;
@@ -110,6 +300,7 @@
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
+    transition: background 0.2s ease;
 }
 
 .add-social-btn:hover {
@@ -134,6 +325,7 @@
     font-size: 12px;
     cursor: pointer;
     margin-top: 12px;
+    transition: background 0.2s ease;
 }
 
 .remove-social-btn:hover {
@@ -144,6 +336,11 @@
     color: #858D99;
     font-size: 13px;
 }
+
+
+/* =========================
+   FORM ACTIONS
+========================= */
 
 .edit-form-actions {
     display: flex;
@@ -161,12 +358,17 @@
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .cancel-btn {
     background: #EAF0F8;
     color: #172A46;
     border: 1px solid #C7D4E5;
+}
+
+.cancel-btn:hover {
+    background: #DCE7F5;
 }
 
 .save-btn {
@@ -178,6 +380,11 @@
 .save-btn:hover {
     background: #263F63;
 }
+
+
+/* =========================
+   FORM MESSAGES
+========================= */
 
 .form-message {
     padding: 13px 16px;
@@ -196,13 +403,28 @@
     color: #267442;
 }
 
+
+/* =========================
+   HIDDEN ELEMENTS
+========================= */
+
 [hidden] {
     display: none !important;
 }
 
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
 @media (max-width: 600px) {
+
     .edit-club-page {
         padding: 15px;
+    }
+
+    .edit-club-page h1 {
+        font-size: 24px;
     }
 
     .edit-section {
@@ -228,4 +450,29 @@
         text-align: center;
         width: 100%;
     }
+
+    .club-image-preview,
+    .club-image-placeholder {
+        max-width: 100%;
+        height: 200px;
+    }
+
+    .club-image-lightbox {
+        padding: 20px;
+    }
+
+    .club-image-lightbox-close {
+        top: 12px;
+        right: 12px;
+    }
+}
+
+
+/* =========================
+   SOCIAL MEDIA MODAL
+========================= */
+
+/* Hide repeated labels in additional social media rows */
+#editClubModal .social-edit-row:not(:first-child) .form-group > label {
+    display: none;
 }

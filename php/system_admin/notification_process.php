@@ -45,9 +45,20 @@ try {
         );
     }
 
-    if (mb_strlen($notificationType) > 100) {
+    /*
+    |--------------------------------------------------------------------------
+    | Validate notification type
+    |--------------------------------------------------------------------------
+    */
+    $allowedTypes = [
+        'SYSTEM',
+        'EVENT',
+        'ANNOUNCEMENT'
+    ];
+
+    if (!in_array($notificationType, $allowedTypes, true)) {
         systemAdminProcessError(
-            'Notification type cannot exceed 100 characters.'
+            'Please select a valid notification type.'
         );
     }
 
@@ -117,6 +128,11 @@ try {
         );
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Success message
+    |--------------------------------------------------------------------------
+    */
     if ($audience === 'all') {
         $_SESSION['system_admin_success'] =
             "Notification sent successfully to {$sentCount} users.";

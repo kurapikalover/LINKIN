@@ -1,0 +1,548 @@
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+  --navy: #134a8e;
+  --orange: #ff7a1a;
+  --sky: #bcdcff;
+  --page-bg: #a9cdfc;
+  --white: #ffffff;
+  --muted: #8fb6e8;
+  --grey: #9aa3ad;
+}
+
+/* =========================
+   CATEGORY & COLOURS
+========================= */
+
+.category {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.category-sports {
+  background: #ef5b6a;
+}
+
+.category-arts {
+  background: #f58fb0;
+}
+
+.category-recreational {
+  background: #4cc36b;
+}
+
+.category-culture {
+  background: #ff9a52;
+}
+
+.category-religious {
+  background: #c68af0;
+}
+
+/* =========================
+   BASIC RESET
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--page-bg);
+  color: var(--navy);
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+/* =========================
+   TOP TABS
+========================= */
+
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Home */
+
+.tab-icon {
+  width: 40px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  border-radius: 12px 12px 0 0;
+  text-decoration: none;
+  color: var(--navy);
+}
+
+/* Notification */
+
+.tab-icon-bell {
+  width: 40px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--grey);
+  border-radius: 12px 12px 0 0;
+  text-decoration: none;
+  color: var(--white);
+}
+
+/* Text tabs */
+
+.tab {
+  background: var(--navy);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 16px 16px 0 0;
+  text-decoration: none;
+}
+
+/* Hover */
+
+.tab:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.tab-icon:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.tab-icon-bell:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+/* =========================
+   WHITE MAIN SHEET
+========================= */
+
+.sheet {
+  background: var(--white);
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
+  min-height: 700px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 3px solid var(--sky);
+}
+
+/* =========================
+   ÜBUDDY LOGO
+========================= */
+
+.logo {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* =========================
+   STUDENT PROFILE
+========================= */
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.user strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.user small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.user small a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.user small a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--navy);
+  flex-shrink: 0;
+}
+
+/* =========================
+   PAGE CONTENT
+========================= */
+
+.page-content {
+  padding: 50px;
+}
+
+/* =========================
+   POSITION SECTION
+========================= */
+
+.position {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  outline: 2px solid var(--grey);
+  outline-offset: 4px;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* =========================
+   POSITION PREFERENCES BOX
+========================= */
+
+.position-preferences-box {
+  width: 100%;
+  border: 1.5px solid #c9cdd3;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  background: transparent;
+}
+
+.position-instruction {
+  display: block;
+  color: #697077;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+
+.preference-item {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.preference-item:last-of-type {
+  margin-bottom: 5px;
+}
+
+.preference-item label {
+  display: block;
+  color: #697077;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.preference-item label b {
+  font-weight: 600;
+}
+
+.preference-item .select-menu {
+  position: relative;
+  left: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+
+.preference-item select {
+  appearance: none;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5d9df;
+  border-radius: 8px;
+  background-color: var(--white);
+  color: #697077;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preference-item select:hover {
+  border-color: #9bb8dc;
+}
+
+.preference-item select:focus {
+  border-color: #426fb1;
+  box-shadow: 0 0 0 3px rgba(66, 111, 177, 0.12);
+}
+
+.preference-item select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Hide duplicate selected positions */
+
+.preference-item select option[hidden] {
+  display: none;
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-button {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.back-button:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   PHONE NUMBER INPUT
+========================= */
+
+.input-field {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #d5dce5;
+  border-radius: 10px;
+  margin: 10px 0;
+  background-color: #f8faff;
+  color: var(--navy);
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: #a0aab7;
+}
+
+.input-field:hover {
+  border-color: #9bb8dc;
+  background-color: #ffffff;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #426fb1;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(66, 111, 177, 0.12);
+}
+
+/* =========================
+   COMMITTEE ROLE SELECTION
+========================= */
+
+.select-menu {
+  position: relative;
+  left: 30px;
+  display: inline-block;
+  width: 200px;
+  padding: 5px;
+}
+
+.select-menu select {
+  appearance: none;
+  width: 100%;
+  padding: 10px 36px 10px 12px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+/* =========================
+   COMMITTEE POSITION VISIBILITY
+========================= */
+
+.committee-selected {
+  display: none;
+}
+
+#committee:checked ~ .committee-selected {
+  display: block;
+}
+
+/* =========================
+   INTERVIEW NOTICE
+========================= */
+
+.interview-notice {
+  display: none;
+}
+
+#interviewNotice {
+  margin-top: 18px;
+}
+
+#President:checked ~ .President-selected {
+  display: block;
+}
+
+/* =========================
+   JOIN CLUB BUTTON
+========================= */
+
+.join-club-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 35px;
+  border: none;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(19, 74, 142, 0.18);
+  transition: all 0.25s ease;
+}
+
+.join-club-button:hover {
+  background: #0f386c;
+  box-shadow: 0 6px 14px rgba(19, 74, 142, 0.25);
+  transform: translateY(-2px);
+}
+
+.join-club-button:active {
+  background: #0b2d57;
+  box-shadow: 0 2px 5px rgba(19, 74, 142, 0.18);
+  transform: translateY(0);
+}
+
+.join-club-button:focus-visible {
+  outline: 3px solid rgba(66, 111, 177, 0.3);
+  outline-offset: 3px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .page {
+    padding: 8px;
+  }
+
+  .header {
+    padding: 12px 15px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .tab {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .user strong {
+    font-size: 12px;
+  }
+
+  .user small {
+    font-size: 9px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .page-content {
+    padding: 25px 15px;
+  }
+
+  .select-menu {
+    left: 0;
+    width: 100%;
+  }
+
+  .position {
+    padding: 15px;
+  }
+
+  .position-preferences-box {
+    padding: 16px;
+  }
+
+  .position-instruction {
+    font-size: 13px;
+  }
+
+  .preference-item select {
+    font-size: 13px;
+  }
+
+  .input-field {
+    padding: 13px 14px;
+  }
+
+  .join-club-button {
+    font-size: 15px;
+    padding: 13px;
+  }
+}

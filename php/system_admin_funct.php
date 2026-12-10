@@ -38,9 +38,6 @@ function getSystemAdminClubs(PDO $pdo): array
 }
 
 
-/* =========================================
-   USER FEEDBACK
-========================================= */
 
 function getSystemAdminFeedback(
     PDO $pdo,
@@ -86,6 +83,7 @@ function getSystemAdminFeedback(
             ON fa.feedback_id = f.feedback_id
 
         WHERE f.feedback_status = :status
+          AND f.recipient_type = 'Website Issues & Suggestions'
     ";
 
     $params = [
@@ -127,7 +125,6 @@ function getSystemAdminFeedback(
 /* =========================================
    FEEDBACK STATUS COUNTS
 ========================================= */
-
 function getSystemAdminFeedbackCounts(PDO $pdo): array
 {
     $counts = [
@@ -141,7 +138,10 @@ function getSystemAdminFeedbackCounts(PDO $pdo): array
             feedback_status,
             COUNT(*) AS total
         FROM public.feedback
-        WHERE feedback_status IN (
+        WHERE recipient_type IN (
+            'Website Issues & Suggestions'
+        )
+        AND feedback_status IN (
             'Pending',
             'Reviewed',
             'Archived'
@@ -162,8 +162,6 @@ function getSystemAdminFeedbackCounts(PDO $pdo): array
 
     return $counts;
 }
-
-
 /* =========================================
    FEEDBACK ATTACHMENTS
 ========================================= */
@@ -278,6 +276,7 @@ function markSystemFeedbackReviewed(
         SET feedback_status = 'Reviewed'
         WHERE feedback_id = :feedback_id
           AND feedback_status = 'Pending'
+          AND recipient_type = 'Website Issues & Suggestions'
         RETURNING feedback_id
     ";
 
@@ -302,6 +301,7 @@ function archiveSystemFeedback(
         SET feedback_status = 'Archived'
         WHERE feedback_id = :feedback_id
           AND feedback_status IN ('Pending', 'Reviewed')
+          AND recipient_type = 'Website Issues & Suggestions'
         RETURNING feedback_id
     ";
 
@@ -310,6 +310,7 @@ function archiveSystemFeedback(
 
     return (bool) $stmt->fetchColumn();
 }
+
 
 
 /* =========================================
