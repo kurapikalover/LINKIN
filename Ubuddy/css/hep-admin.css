@@ -1,4 +1,5 @@
-
+/* the hidden attribute must beat display:grid / display:block on cards and panels */
+[hidden] { display: none !important; }
 
 /* HEP ADMIN TAB ACTIVE */
 .tab-icon.active {
@@ -53,7 +54,6 @@
 }
 
 .pending-request{
-  height: px;
   background-color:#519bec;;
   padding: 20px;
   margin: 15px;
@@ -105,6 +105,38 @@
   color: var(--orange);
 }
 
+.filter-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 20px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+}
+
+.filter-panel label { font-weight: 600; color: #0f4a89; }
+
+.filter-panel select {
+  padding: 6px 12px;
+  border: 1px solid #b4b4b4;
+  border-radius: 999px;
+  font-family: inherit;
+  color: #0f4a89;
+  background: #fff;
+}
+
+.btn-small {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 16px;
+  background: #519bec;
+  color: #fff;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
 
 .request-content{
   background-color: #fff;
@@ -158,7 +190,7 @@
     border: none;
     min-width:150px;
     border-radius: 999px;
-    padding: 8px 24px;   /* smaller than before */
+    padding: 8px 24px;   
     font-family: inherit;
     font-size: 14px;
     font-weight: bold;
@@ -167,10 +199,9 @@
     background: #0f4a89;
 }
 
-.view-details-btn:hover { filter: brightness(1.15); }
+.view-details-btn:hover { filter: brightness(1.15); } 
 
 .view-feedback{
-  height: px;
   background-color:#696767;
   padding: 20px;
   margin: 15px;
@@ -223,25 +254,57 @@
 }
 .view-files-btn:hover { background: #f1f1f1; }
 
-/* .archive-btn  { grid-column: 2; align-self: end; justify-self: end; } */
 
-#archive-btn{
-    grid-area: archive;
-    justify-self: end;
+
+/* REPLACES #archive-btn and #archive-btn:hover (every card has an Archive button,
+   and ids must be unique) */
+.archive-btn {
     border: none;
     border-radius: 999px;
-      padding: 6px 24px;   /* smaller than before */
+    padding: 6px 24px;
     font-family: inherit;
     font-size: 14px;
     font-weight: bold;
-    color:#ffffff;
-    cursor: pointer;   
+    color: #fff;
+    cursor: pointer;
     background: #69DB6D;
 }
+.archive-btn:hover { filter: brightness(0.95); }
 
-#archive-btn:hover { filter: brightness(0.95); }
+/* the form is now the grid item, so the grid area goes on the form */
+.archive-form { grid-area: archive; justify-self: end; margin: 0; }
 
-/* bottom buttons */
+/* View Details is now also a link or <summary> */
+.view-details-btn { text-decoration: none; text-align: center; list-style: none; cursor: pointer; }
+
+/* expandable achievement card */
+.request-more { grid-area: view; justify-self: end; text-align: right; }
+.request-more[open] { grid-column: 1 / -1; justify-self: stretch; text-align: left; }
+.request-more summary {    
+  display: block;
+  width: max-content;     /* shrink to the button's size */
+  margin-left: auto;      /* push it to the right edge, in both open and closed states */
+}
+.request-more summary::-webkit-details-marker { display: none; }
+.request-more[open] summary { margin-bottom: 8px; }
+
+.review-form textarea { width: 100%; box-sizing: border-box; border-radius: 16px;
+                        border: 1px solid #b4b4b4; padding: 8px 12px; font-family: inherit; }
+.review-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+
+.accept-btn, .reject-btn { border: none; border-radius: 999px; padding: 8px 24px;
+                           font-family: inherit; font-size: 14px; font-weight: bold;
+                           color: #fff; cursor: pointer; }
+.accept-btn { background: #69DB6D; }
+.reject-btn { background: #FF6D6D; }
+
+.empty-note  { color: #fff; }
+.review-card { background: #fff; border-radius: 30px; padding: 20px; margin: 15px; }
+
+.club-detail-change-type { --type-color: #bcdcff; }
+.club-detail-change-type small { color: #0f4a89; }
+
+
 .admin-actions{
   display:flex;
   justify-content:center;
@@ -249,7 +312,8 @@
   margin: 16px 15px;
 }
 
-.admin-actions button {
+.admin-actions button,
+.admin-actions a {
   flex: 1 1 0;
   max-width: 200px;
   padding: 14px 12px;
@@ -262,7 +326,43 @@
   font-weight: bold;
   cursor: pointer;
 }
-.admin-actions button:hover { filter: brightness(0.95); }
+.admin-actions button:hover { filter: brightness(0.95); } 
 
+/* popups */
+.modal { border: none; border-radius: 30px; padding: 24px; width: min(92vw, 460px);
+         max-height: 90vh; overflow-y: auto; color: #0f4a89; font-family: inherit; }
+.modal::backdrop { background: rgba(0, 0, 0, .45); }
+.modal h2 { margin: 0 0 6px; }
+.modal-sub { margin: 0 0 12px; color: #696767; font-size: 14px; }
+.modal-note { background: #fff4d6; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+.modal form { display: flex; flex-direction: column; gap: 6px; }
+.modal label { font-weight: 600; margin-top: 6px; }
+.modal input, .modal select, .modal textarea {
+  width: 100%; box-sizing: border-box; padding: 8px 12px; font-family: inherit;
+  border: 1px solid #b4b4b4; border-radius: 14px; }
+.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+/* change list with orange dots */
+.change-list { margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.change-row dt { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.change-row dd { margin: 2px 0 0; color: #333; }
+.change-dot { width: 12px; height: 12px; border-radius: 50%; background: orange; display: inline-block; }
+.was { display: block; color: #8a8a8a; font-size: 13px; }
+
+.flash { padding: 10px 16px; border-radius: 16px; font-weight: 600; }
+.flash-ok    { background: #ddf3e4; color: #21663a; }
+.flash-error { background: #fde2e2; color: #991b1b; }
+
+.review-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+
+/* feedback */
+.fb-files { grid-area: files; justify-self: start; }
+.fb-files summary {
+  list-style: none; cursor: pointer; display: inline-block;
+  background: #fff; color: #696767; border: 1px solid #b4b4b4;
+  border-radius: 999px; padding: 4px 16px; font-size: 13px;
+}
+.fb-files summary::-webkit-details-marker { display: none; }
+.fb-files-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.fb-files-list img, .fb-files-list video { max-width: 140px; max-height: 110px; border-radius: 12px; }
 
